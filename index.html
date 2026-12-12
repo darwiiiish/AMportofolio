@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abdelrahman Mamdouh — AI Engineer</title>
+<meta name="claude:search" content="A black-and-white personal portfolio website for an engineer of cognitive intelligent systems. Visitors scroll through an animated neural point-cloud hero, a pinned diagram of how a cognitive system perceives, remembers, reasons, acts and verifies, a full-screen showcase of client systems with live reasoning traces and line-art animations, a project registry, a tech stack, a career path and a contact section. It resembles an award-style studio portfolio crossed with an AI lab interface.">
+<meta name="description" content="Engineer of cognitive intelligent systems: agents, voice AI, computer vision and grounded LLM pipelines that run in production.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@300..700&family=JetBrains+Mono:wght@300..600&display=swap" rel="stylesheet">
+<style>
+:root{--heat:linear-gradient(90deg,#2b59ff,#00c8ff,#3dffa8,#ffe14d,#ff5a3d,#ffe14d,#3dffa8,#00c8ff,#2b59ff);color-scheme:dark;--bg:#050505;--ink:#f1f1ee;--dim:rgba(241,241,238,.56);--faint:rgba(241,241,238,.13);--disp:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--pad:clamp(18px,4vw,56px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}::selection{background:var(--ink);color:var(--bg)}button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.02;margin:0;letter-spacing:-.02em}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.wrap{padding-inline:var(--pad);max-width:1600px;margin-inline:auto}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}.wi,.c{display:inline-block}
+section{position:relative;z-index:2}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font:500 11px var(--mono);letter-spacing:.04em;border:1px solid currentColor;border-radius:999px;padding:3px 10px;opacity:.75}
+.heat{background:var(--heat);background-size:200% 100%;animation:heat 9s linear infinite}
+@keyframes heat{to{background-position:-200% 0}}
+@media(max-width:800px){.sec-h.sec-h{flex-direction:column;align-items:flex-start;gap:14px}.btn{padding:0 16px;font-size:11px;letter-spacing:.05em}.btns{gap:8px}}
+@media(max-width:380px){.nr span:last-child{font-size:10px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#grid,#gl{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
+#grid{z-index:0}#gl{z-index:1}
+.ring{position:fixed;left:0;top:0;z-index:100;pointer-events:none;border-radius:50%;mix-blend-mode:difference;transform:translate(-50%,-50%)}
+.ring{width:14px;height:14px;border:1px solid #fff;transition:width .3s,height .3s}
+.ring.link{width:44px;height:44px}
+@media (hover:none){.ring{display:none}}
+.pre{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;animation:preout .6s 5s forwards}
+@keyframes preout{to{opacity:0;visibility:hidden}}
+.pre-in{width:min(440px,82vw)}
+.pre-top{display:flex;justify-content:space-between;margin-bottom:14px}
+.pre-n{font:800 clamp(80px,18vw,180px)/.9 var(--disp);font-stretch:125%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pre-bar{height:1px;background:var(--faint);margin-top:18px;overflow:hidden}.pre-bar i{display:block;height:100%;width:0;background:var(--heat);background-size:200% 100%;animation:heat 3s linear infinite}
+.pre-log{margin-top:12px;height:18px}
+</style>
+<canvas id="grid" aria-hidden="true"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="ring" aria-hidden="true"></div>
+
+<div class="pre" id="pre" aria-hidden="true">
+  <div class="pre-in">
+    <div class="pre-top mono"><span>Abdelrahman Mamdouh</span><span>Cognitive systems</span></div>
+    <div class="pre-n"><span id="preN">000</span></div>
+    <div class="pre-bar"><i id="preBar"></i></div>
+    <div class="pre-log mono" id="preLog">booting perception</div>
+  </div>
+</div>
+
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px var(--pad);mix-blend-mode:difference}
+.logo{font:800 17px var(--disp);font-stretch:125%;letter-spacing:-.02em}
+.nl{display:flex;gap:28px}.nl a{font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;position:relative;padding:12px 0}
+.nl a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.nl a:hover::after{transform:scaleX(1);transform-origin:left}
+.nr{display:flex;align-items:center;gap:18px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ink);display:inline-block;margin-right:8px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.2}}
+@media(max-width:800px){.nl a:not(.keep){display:none}.nr .clock{display:none}}
+</style>
+<nav>
+  <a href="#top" class="logo" data-link>A—M</a>
+  <div class="nl"><a href="#mind" data-link class="scr">Mind</a><a href="#work" data-link class="scr">Systems</a><a href="#stack" data-link class="scr">Stack</a><a href="#path" data-link class="scr">Path</a><a href="#book" class="keep scr" data-link>Book a call</a></div>
+  <div class="nr mono"><span class="clock">Cairo <span id="clock">--:--</span></span><span><i class="dot"></i>Open to projects</span></div>
+</nav>
+
+<style>
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding-top:90px;padding-bottom:28px}
+.h-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start;padding-top:4vh}
+.h-intro{max-width:470px}
+.h-intro p{font-size:clamp(16px,1.35vw,19px);color:var(--dim);margin:14px 0 26px}
+.h-intro p b{color:var(--ink);font-weight:500}
+.h-side{justify-self:end;text-align:right;display:grid;gap:6px}
+.h-side .on{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;position:relative;overflow:hidden;isolation:isolate;transition:color .4s;background:none;cursor:pointer}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .45s cubic-bezier(.7,0,.2,1);z-index:-1;border-radius:inherit}
+.btn:hover{color:var(--bg)}.btn:hover::before{transform:none}
+.btn.solid{background:var(--ink);color:var(--bg)}.btn.solid::before{background:var(--bg)}.btn.solid:hover{color:var(--ink)}
+.h-name{font-size:clamp(46px,10.6vw,210px);font-stretch:112%;line-height:.86;letter-spacing:-.035em;margin-top:6vh}
+.h-name .c{transition:font-stretch .5s cubic-bezier(.2,.7,.2,1)}
+.h-name .c:hover{font-stretch:62%}
+.h-name .ln{display:block;white-space:nowrap}
+.h-name .ln2{display:flex;align-items:flex-end;justify-content:space-between;gap:3vw}
+.h-role{font-size:clamp(11px,1.05vw,14px);font-family:var(--mono);font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);line-height:1.6;padding-bottom:1.6vw;white-space:normal;text-align:right;max-width:30ch}
+.h-role b{color:var(--ink);font-weight:500}
+.h-foot{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:26px;border-top:1px solid var(--faint);padding-top:14px}
+.scrollcue{display:flex;align-items:center;gap:12px}
+.scrollcue i{width:60px;height:1px;background:var(--faint);position:relative;overflow:hidden}
+.scrollcue i::after{content:"";position:absolute;inset:0;background:var(--ink);animation:cue 2s infinite cubic-bezier(.7,0,.3,1)}
+@keyframes cue{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media(max-width:800px){.h-top{grid-template-columns:1fr}.h-side{display:none}.h-name{margin-top:34vh}.h-name .ln2{display:block}.h-role{display:block;text-align:left;margin-top:14px;padding:0}.h-foot .hide-m{display:none}}
+</style>
+<section class="hero wrap" id="top">
+  <div class="h-top">
+    <div class="h-intro">
+      <div class="mono rv">[ Cognitive intelligent systems ]</div>
+      <p class="rv">I don't just build AI tools. I build <b>cognitive intelligent systems</b>: AI that works like a sharp new team member. It listens, sees, remembers, thinks things through and gets the job done, and it checks its facts before it answers anyone.</p>
+      <div class="btns rv"><a class="btn solid mag" href="#work" data-link>Explore the systems ↓</a><a class="btn mag" href="#book" data-link>Book a video call</a></div>
+    </div>
+  </div>
+  <div>
+    <h1 class="h-name" aria-label="Abdelrahman Mamdouh">
+      <span class="ln split-c">ABDELRAHMAN</span>
+      <span class="ln ln2"><span class="split-c">MAMDOUH</span><span class="h-role rv">Engineer of <b>cognitive intelligent systems</b>: AI that listens, sees, thinks and acts</span></span>
+    </h1>
+    <div class="h-foot mono">
+      <span class="scrollcue"><i></i>Scroll</span>
+      <span>Portfolio © 2026</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.man{padding-block:clamp(110px,18vh,220px)}
+.man-p{font:600 clamp(28px,4.3vw,72px)/1.08 var(--disp);font-stretch:104%;letter-spacing:-.025em;max-width:1340px;margin:24px 0 0}
+.man-p .mw{opacity:.2;display:inline}
+.man-p em{font-style:normal;font-stretch:62%;font-weight:300}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(70px,12vh,140px);position:relative}
+.stats::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--heat);background-size:200% 100%;animation:heat 9s linear infinite;opacity:.75}
+.stat{padding:30px 20px 0;border-right:1px solid var(--faint);text-align:center}.stat:last-child{border:0}
+.stat b{display:block;font:800 clamp(44px,6.4vw,104px)/1 var(--disp);font-stretch:125%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin:10px auto 0;color:var(--dim);font-size:15px;max-width:26ch}
+@media(max-width:800px){.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--faint);padding:26px 0}}
+</style>
+<section class="man wrap" id="about">
+  <div class="mono lbl">(01) — Approach</div>
+  <p class="man-p" id="manP">Most AI just chats. I build AI that <em>does the work.</em> It answers your customers' voice messages, watches your cameras at night, remembers every client, decides what should happen next and makes it happen. Before it tells anyone anything, it checks the facts. If it isn't sure, it hands over to a person.</p>
+  <div class="stats">
+    <div class="stat"><b data-n="20" data-s="+">0</b><span>Systems built for real businesses, from first versions to tools used every day</span></div>
+    <div class="stat"><b data-n="2" data-s="+">0</b><span>Years of hands-on experience building AI systems</span></div>
+    <div class="stat"><b data-n="8">0</b><span>Industries served: sport, clinics, food research, call centers, retail, export, finance, horse care</span></div>
+  </div>
+</section>
+
+<style>
+.cog{background:var(--bg)}
+.cog-pin{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:5vw;padding:96px var(--pad) 40px;max-width:1600px;margin-inline:auto}
+.cog-fig{position:relative;width:min(74vh,42vw);aspect-ratio:1;justify-self:center}
+.cog-fig svg{width:100%;height:100%;overflow:visible}
+.cog-fig text{font:500 11px var(--mono);letter-spacing:.08em;fill:var(--ink)}
+
+.cog-h h2{font-size:clamp(34px,4.4vw,70px);font-stretch:112%;letter-spacing:-.035em;margin:16px 0 26px}
+.cg-wrap{position:relative;min-height:340px;border-top:1px solid var(--faint)}
+.cg{padding-top:24px}
+.cg-n{font:800 clamp(64px,7vw,120px)/.85 var(--disp);font-stretch:125%;letter-spacing:-.05em;-webkit-text-stroke:1px var(--ink);color:transparent}
+.cg h3{font-size:clamp(30px,3vw,48px);font-stretch:118%;margin:10px 0 12px}
+.cg p{color:var(--dim);margin:0 0 16px;max-width:48ch;font-size:15px}
+.cg .cg-plain{color:var(--ink);font:500 clamp(19px,1.6vw,24px)/1.3 var(--disp);margin-bottom:12px}
+.cog-sub{color:var(--dim);margin:-14px 0 24px;font-size:17px}
+.cg-dots{display:flex;gap:8px;margin-top:22px}.cg-dots i{width:26px;height:2px;background:var(--faint);transition:background .4s}.cg-dots i.on{background:var(--ink)}
+@media(min-width:901px){.cog-pin{height:100vh}.cg{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}.cg.on{opacity:1;visibility:visible;transition:opacity .45s}}
+@media(max-width:900px){.cog-pin{grid-template-columns:1fr;padding-top:60px;align-items:start}.cog-fig{width:min(74vw,400px);position:sticky;top:62px;z-index:3;align-self:start}.cog-fig::before{content:"";position:absolute;top:-14px;bottom:-14px;left:calc((100% - 100vw) / 2);right:calc((100% - 100vw) / 2);background:var(--bg);z-index:-1;border-bottom:1px solid var(--faint)}.cg{border-bottom:1px solid var(--faint);padding-bottom:24px}.cg-dots{display:none}}
+</style>
+<section class="cog" id="mind">
+  <div class="cog-pin">
+    <div class="cog-fig"><svg id="cogSvg" viewBox="0 0 560 560" role="img" aria-label="Diagram of six cognitive faculties around a shared context"></svg></div>
+    <div class="cog-h">
+      <div class="mono lbl">(02) — Architecture</div>
+      <h2 class="split-w">How a cognitive system thinks</h2>
+      <p class="cog-sub">Six abilities, the same ones you'd want in a great employee.</p>
+      <div class="cg-wrap" id="cgWrap">
+        <div class="cg on"><div class="cg-n">01</div><h3 class="scr">Perceive</h3><p class="cg-plain">It can hear, see and read, just like you do.</p><p>Under the hood: speech-to-text for voice notes and calls, object detection on camera frames, facial analysis, document reading.</p><div class="tags"><span>Speech-to-text</span><span>YOLO detection</span><span>Facial action units</span></div></div>
+        <div class="cg"><div class="cg-n">02</div><h3 class="scr">Understand</h3><p class="cg-plain">It gets what people mean, in their own words and dialect.</p><p>Under the hood: intent detection, entity resolution, language and dialect handling for Arabic and English, even mixed in one message.</p><div class="tags"><span>Intent routing</span><span>Entity resolution</span><span>Multilingual · RTL</span></div></div>
+        <div class="cg"><div class="cg-n">03</div><h3 class="scr">Remember</h3><p class="cg-plain">It knows who it's talking to and what happened before.</p><p>Under the hood: per-user state, retrieval (RAG) over the business's own knowledge, and event timelines.</p><div class="tags"><span>Per-user state</span><span>RAG over knowledge</span><span>Event timelines</span></div></div>
+        <div class="cg"><div class="cg-n">04</div><h3 class="scr">Reason</h3><p class="cg-plain">It works out the next step, the way a good employee would.</p><p>Under the hood: multi-step agents that plan over tools and live data: what to look up, what to compute, when to stop.</p><div class="tags"><span>LangGraph agents</span><span>Tool calling</span><span>Probabilistic models</span></div></div>
+        <div class="cg"><div class="cg-n">05</div><h3 class="scr">Act</h3><p class="cg-plain">It actually does the task: books, sends, alerts, reports.</p><p>Under the hood: integrations with WhatsApp, email, phone systems, calendars and reports.</p><div class="tags"><span>WhatsApp &amp; email</span><span>SIP transfer</span><span>Nightly reports</span></div></div>
+        <div class="cg"><div class="cg-n">06</div><h3 class="scr">Verify</h3><p class="cg-plain">It checks its facts. When it isn't sure, it asks a human.</p><p>Under the hood: every claim is matched against its source; anything that can't be grounded is dropped or escalated to staff.</p><div class="tags"><span>Span grounding</span><span>Price guards</span><span>Human handover</span></div></div>
+      </div>
+      <div class="cg-dots" id="cgDots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sys{background:var(--bg)}
+.sys-head{padding-top:clamp(90px,14vh,160px)}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(36px,6vh,70px)}
+.sec-h h2{font-size:clamp(40px,7vw,120px);font-stretch:118%;letter-spacing:-.04em}
+.sec-h p{max-width:36ch;color:var(--dim);margin:0}
+.sys-pin{display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:84px var(--pad) 26px;max-width:1700px;margin-inline:auto}
+.sys-idx{display:flex;flex-direction:column;gap:2px;position:relative;padding-left:18px}
+.sys-idx::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--faint)}
+.sys-idx .bar{position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--ink);transform-origin:top;transform:scaleY(0)}
+.ix{display:block;width:100%;text-align:left;background:none;border:0;padding:10px 0;cursor:pointer;opacity:.35;transition:opacity .4s,transform .4s}
+.ix:hover{opacity:.7}.ix.on{opacity:1;transform:translateX(6px)}
+.ix b{display:block;font:700 17px var(--disp);font-stretch:110%;letter-spacing:-.01em}
+.ix span{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.sys-meta{margin-top:auto;padding-top:20px}
+.sx-wrap{position:relative}
+.sx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,410px);gap:28px}
+.sx-vis{position:relative;border:1px solid var(--faint);background:rgba(7,7,7,.9);overflow:hidden;min-height:340px}
+.sx-vis canvas{position:absolute;inset:0;width:100%;height:100%}
+.sx-vis::before,.sx-vis::after{content:"";position:absolute;width:22px;height:22px;z-index:3;pointer-events:none}
+.sx-vis::before{left:-1px;top:-1px;border-left:1px solid var(--ink);border-top:1px solid var(--ink)}
+.sx-vis::after{right:-1px;bottom:-1px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.hud{position:absolute;z-index:2;display:flex;align-items:center;gap:8px}
+.hud.tl{left:16px;bottom:14px}.hud.tr{right:16px;bottom:14px}
+.sx-info{display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.sx-k{display:flex;justify-content:space-between;gap:10px}
+.sx h3{font-size:clamp(30px,2.8vw,48px);font-stretch:112%;letter-spacing:-.03em}
+.sx-lead{font:500 clamp(17px,1.35vw,20px)/1.35 var(--disp);font-stretch:100%;margin:0}
+.sx-desc{color:var(--dim);margin:0;font-size:14px}
+.uh{display:block;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(241,241,238,.4);margin-bottom:3px}
+.sx-why{margin:0;font-size:15px;color:rgba(241,241,238,.88);border-left:2px solid var(--acc,#fff);padding-left:12px}
+.sx-why b{display:block;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc,#fff);margin-bottom:3px}
+.sx .hud .dot{background:var(--acc,#fff)}
+.sx .trace li b{color:var(--acc,var(--dim))}
+.ix b::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-left:8px;vertical-align:middle;opacity:0;transition:opacity .4s}
+.ix.on b::after{opacity:1}
+.sx-vis video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fac{display:flex;flex-wrap:wrap;gap:6px}
+.fac span{font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--faint);color:rgba(241,241,238,.3)}
+.fac span.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.trace{border:1px solid var(--faint);background:rgba(10,10,10,.85);font:400 12px/1.75 var(--mono);padding:12px 14px;margin:0}
+.trace-h{display:flex;justify-content:space-between;margin-bottom:6px;font-size:10px}
+.trace ol{list-style:none;margin:0;padding:0;counter-reset:l}
+.trace li{display:grid;grid-template-columns:22px 86px minmax(0,1fr);gap:6px;counter-increment:l;white-space:nowrap}
+.trace li::before{content:counter(l,decimal-leading-zero);color:rgba(241,241,238,.28)}
+.trace li b{font-weight:500;color:var(--dim)}
+.trace li span{overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.trace li.cur span::after{content:"▌";animation:blink .8s infinite}
+.trace li.hid{visibility:hidden}
+@media(min-width:901px){.sys-pin{height:100vh}.sx-wrap{height:100%}.sx{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}.sx.on{opacity:1;visibility:visible;transition:opacity .4s}}
+@media(min-width:901px) and (max-height:880px){.sx-desc{display:none}}
+@media(max-width:1100px) and (min-width:901px){.sx{grid-template-columns:minmax(0,1fr) minmax(0,340px)}.sys-pin{grid-template-columns:150px minmax(0,1fr)}}
+@media(max-width:900px){.sys-pin{display:block;padding-top:0}.sys-idx{display:none}.sx{grid-template-columns:1fr;margin-bottom:70px}.sx-vis{height:380px}.trace li{white-space:normal;grid-template-columns:22px 80px minmax(0,1fr)}}
+</style>
+<section class="sys" id="work">
+  <div class="wrap sys-head">
+    <div class="mono lbl">(03) — Systems</div>
+    <div class="sec-h"><h2 class="split-w">Minds at work</h2><p class="rv">Six systems I built for real clients. Each one is explained in plain words first, then what's under the hood for technical readers.</p></div>
+  </div>
+  <div class="sys-pin" id="sysPin">
+    <div class="sys-idx" id="sysIdx">
+      <i class="bar" id="sysBar"></i>
+      <button class="ix on" data-i="0" style="--acc:#3ddc84"><span>SYS/01 · Sport</span><b>GoalScorePro</b></button>
+      <button class="ix" data-i="1" style="--acc:#f5b94a"><span>SYS/02 · Language</span><b>WSS AI</b></button>
+      <button class="ix" data-i="2" style="--acc:#d9a35f"><span>SYS/03 · Vision</span><b>HCS Stable</b></button>
+      <button class="ix" data-i="3" style="--acc:#5aa9ff"><span>SYS/04 · Voice</span><b>AI Call Center</b></button>
+      <button class="ix" data-i="4" style="--acc:#ff7a9c"><span>SYS/05 · Affect</span><b>Emotion Analyzer</b></button>
+      <button class="ix" data-i="5" style="--acc:#a58bff"><span>SYS/06 · Autonomy</span><b>Vertex Future</b></button>
+      <div class="sys-meta mono"><span id="sysCount">01 / 06</span></div>
+    </div>
+    <div class="sx-wrap">
+
+      <article class="sx on" style="--acc:#3ddc84">
+        <div class="sx-vis"><canvas data-acc="#3ddc84" data-v="chat"></canvas><span class="hud tl mono"><i class="dot"></i>SYS/01 · live inference</span></div>
+        <div class="sx-info">
+          <div class="sx-k mono"><span>Sport · WhatsApp agent</span><span>Client system</span></div>
+          <h3 class="scr">GoalScorePro</h3>
+          <p class="sx-lead">A WhatsApp assistant for football fans. Ask by text or voice note, and it answers with match predictions and sends live goal alerts.</p>
+          <p class="sx-why"><b>Why it matters</b>Fans get instant answers and live match alerts in their own language, any hour, with no staff typing replies.</p>
+          <p class="sx-desc"><span class="uh">Under the hood</span>WhatsApp agent for football fans in Arabic and English: transcribes voice, retrieves fixtures and form, computes win probabilities, and pushes real-time goal alerts to paying subscribers.</p>
+          <div class="fac"><span class="on">Perception</span><span class="on">Language</span><span class="on">Memory</span><span class="on">Reasoning</span><span class="on">Action</span></div>
+          <div class="trace"><div class="trace-h mono"><span>cognitive trace</span><span>illustrative</span></div><ol>
+            <li><b>hear</b><span>Arabic voice note → text</span></li>
+            <li><b>understand</b><span>intent=match_prediction · lang=ar</span></li>
+            <li><b>recall</b><span>user follows 2 teams · alerts on</span></li>
+            <li><b>retrieve</b><span>fixtures · recent form · head-to-head</span></li>
+            <li><b>reason</b><span>estimate outcome probabilities</span></li>
+            <li><b>act</b><span>reply in Arabic + probability chart</span></li>
+          </ol></div>
+          <div class="tags"><span>LangGraph</span><span>LLaMA 70B · Groq</span><span>RAG</span><span>Flask</span><span>MySQL</span><span>Redis</span><span>Twilio</span></div>
+        </div>
+      </article>
+
+      <article class="sx" style="--acc:#f5b94a">
+        <div class="sx-vis"><canvas data-acc="#f5b94a" data-v="words"></canvas><span class="hud tl mono"><i class="dot"></i>SYS/02 · word-level grounding</span><span class="hud tr mono">illustrative comments</span></div>
+        <div class="sx-info">
+          <div class="sx-k mono"><span>Food research · UK</span><span>In daily use</span></div>
+          <h3 class="scr">WSS AI</h3>
+          <p class="sx-lead">Reads every consumer comment word by word — and refuses to report anything nobody actually wrote.</p>
+          <p class="sx-why"><b>Why it matters</b>A research team turns thousands of taste-test comments into a report they can trust, in minutes instead of hours of reading.</p>
+          <p class="sx-desc"><span class="uh">Under the hood</span>Sensory feedback becomes a quantified Excel report. Each extracted point must exist verbatim in its own comment, sit in the right column, and earn its place in the smallest category scheme the model can find.</p>
+          <div class="fac"><span>Perception</span><span class="on">Language</span><span class="on">Memory</span><span class="on">Reasoning</span><span class="on">Action</span></div>
+          <div class="trace"><div class="trace-h mono"><span>cognitive trace</span><span>illustrative</span></div><ol>
+            <li><b>ingest</b><span>respondent #0412 · column=LIKES</span></li>
+            <li><b>ground</b><span>"creamy texture" ✓ verbatim · chars 0–14</span></li>
+            <li><b>ground</b><span>"smooth crunchy coating" ✗ not in source</span></li>
+            <li><b>check</b><span>polarity agrees with LIKES column ✓</span></li>
+            <li><b>cluster</b><span>minimal scheme: 5 categories</span></li>
+            <li><b>emit</b><span>counts per respondent → Excel</span></li>
+          </ol></div>
+          <div class="tags"><span>GPT-OSS 120B · Groq</span><span>Grounded extraction</span><span>FastAPI</span><span>T5 (v1)</span></div>
+        </div>
+      </article>
+
+      <article class="sx" style="--acc:#d9a35f">
+        <div class="sx-vis"><video class="nv" src="hcs-night.mp4" muted loop playsinline autoplay preload="auto" aria-label="Night footage from a stall camera"></video><canvas data-acc="#d9a35f" data-v="night"></canvas><span class="hud tl mono"><i class="dot"></i>SYS/03 · stall footage + AI tracking</span></div>
+        <div class="sx-info">
+          <div class="sx-k mono"><span>Equestrian · Vision</span><span>Full stack</span></div>
+          <h3 class="scr">HCS — Horse Care Stable</h3>
+          <p class="sx-lead">Cameras that understand a stable: who drank, who ate, who is restless — and a written report every night.</p>
+          <p class="sx-why"><b>Why it matters</b>Owners know their horse drank, ate and rested well, even at 3 a.m., without standing in the stable.</p>
+          <p class="sx-desc"><span class="uh">Under the hood</span>YOLO vision models, trained on labelled stable footage, find each horse and learn its behaviour: eating, drinking, lying down, restlessness. A NestJS + PostgreSQL backend turns that into each horse's day; owners get a 3D stable, live video and nightly reports in a Flutter app.</p>
+          <div class="fac"><span class="on">Perception</span><span>Language</span><span class="on">Memory</span><span class="on">Reasoning</span><span class="on">Action</span></div>
+          <div class="trace"><div class="trace-h mono"><span>cognitive trace</span><span>illustrative</span></div><ol>
+            <li><b>train</b><span>model learns from labelled stable clips</span></li>
+            <li><b>detect</b><span>horse found in the night frame</span></li>
+            <li><b>track</b><span>follow the horse across the stall</span></li>
+            <li><b>classify</b><span>behaviour = eating hay</span></li>
+            <li><b>remember</b><span>append to horse #7 timeline</span></li>
+            <li><b>report</b><span>nightly summary filed 23:59</span></li>
+          </ol></div>
+          <div class="tags"><span>YOLO</span><span>NestJS</span><span>PostgreSQL</span><span>Flutter</span><span>Next.js</span><span>Docker</span></div>
+        </div>
+      </article>
+
+      <article class="sx" style="--acc:#5aa9ff">
+        <div class="sx-vis"><canvas data-acc="#5aa9ff" data-v="wave"></canvas><span class="hud tl mono"><i class="dot"></i>SYS/04 · conversational voice</span></div>
+        <div class="sx-info">
+          <div class="sx-k mono"><span>Telecom · Voice AI</span><span>Client system</span></div>
+          <h3 class="scr">AI Call Center</h3>
+          <p class="sx-lead">An AI receptionist that answers every call, understands what the caller needs, and knows when to pass the call to a person.</p>
+          <p class="sx-why"><b>Why it matters</b>No missed calls: the AI picks up instantly, and passes tricky calls to staff with the whole story attached.</p>
+          <p class="sx-desc"><span class="uh">Under the hood</span>Browser-based call center with an AI voice agent in front and staff behind it, plus a WebSocket-to-UDP SIP bridge so web softphones work with legacy VoIP. Recording, leads and admin built in.</p>
+          <div class="fac"><span class="on">Perception</span><span class="on">Language</span><span>Memory</span><span class="on">Reasoning</span><span class="on">Action</span></div>
+          <div class="trace"><div class="trace-h mono"><span>cognitive trace</span><span>illustrative</span></div><ol>
+            <li><b>ring</b><span>inbound SIP → AI agent</span></li>
+            <li><b>hear</b><span>streaming speech-to-text</span></li>
+            <li><b>understand</b><span>caller wants to change a booking</span></li>
+            <li><b>reason</b><span>account detail unclear → escalate</span></li>
+            <li><b>act</b><span>warm transfer + context card to staff</span></li>
+            <li><b>record</b><span>call stored · transcript attached</span></li>
+          </ol></div>
+          <div class="tags"><span>Twilio</span><span>Telnyx</span><span>ElevenLabs</span><span>SIP</span><span>WebSockets</span><span>Node.js</span></div>
+        </div>
+      </article>
+
+      <article class="sx" style="--acc:#ff7a9c">
+        <div class="sx-vis"><video class="nv" id="tasteVid" src="taste2.mp4" muted playsinline autoplay preload="auto" aria-label="A man eating from a bowl while looking at the camera"></video><canvas data-acc="#ff7a9c" data-v="taste"></canvas><span class="hud tl mono"><i class="dot"></i>SYS/05 · frame-by-frame face analysis</span><span class="hud tr mono" style="opacity:.6;top:14px;bottom:auto">video: MART PRODUCTION / Pexels</span></div>
+        <div class="sx-info">
+          <div class="sx-k mono"><span>Food research · Vision</span><span>R&amp;D</span></div>
+          <h3 class="scr">Emotion Analyzer</h3>
+          <p class="sx-lead">Watches a taster's face and works out how much they really enjoyed the food.</p>
+          <p class="sx-why"><b>Why it matters</b>Food researchers see how people really feel about a product, not only what they say about it.</p>
+          <p class="sx-desc"><span class="uh">Under the hood</span>68 facial landmarks are tracked on every frame and turned into action units (AUs): brow lowering, smiles, cheek raises, lip movements, chewing. The pattern over time becomes a score and a verdict. Shown here: a free stock clip, analysed frame by frame.</p>
+          <div class="fac"><span class="on">Perception</span><span class="on">Language</span><span>Memory</span><span class="on">Reasoning</span><span>Action</span></div>
+          <div class="trace"><div class="trace-h mono"><span>analysis · this clip</span><span>measured</span></div><ol>
+            <li><b>0:04.0</b><span>AU26 jaw drops · takes a spoonful</span></li>
+            <li><b>0:06.2</b><span>chewing ≈ 1 bite per second</span></li>
+            <li><b>0:07.6</b><span>AU4 brows lower 36% · furrow</span></li>
+            <li><b>0:08.5</b><span>AU18 lips pucker · mouth 19% narrower</span></li>
+            <li><b>0:11.0</b><span>no AU12 smile · no AU6 cheek raise</span></li>
+            <li><b>verdict</b><span>not enjoying it · score 4 / 10</span></li>
+          </ol></div>
+          <div class="tags"><span>Facial landmarks</span><span>Action units</span><span>Vision model · Ollama</span><span>Gemini</span><span>FastAPI</span></div>
+        </div>
+      </article>
+
+      <article class="sx" style="--acc:#a58bff">
+        <div class="sx-vis"><canvas data-acc="#a58bff" data-v="graph"></canvas><span class="hud tl mono"><i class="dot"></i>SYS/06 · autonomous agent</span></div>
+        <div class="sx-info">
+          <div class="sx-k mono"><span>Export trade · Sales AI</span><span>Client system</span></div>
+          <h3 class="scr">Vertex Future</h3>
+          <p class="sx-lead">A digital sales assistant that finds new buyers, studies their companies and writes to them on its own.</p>
+          <p class="sx-why"><b>Why it matters</b>An exporter gets a steady pipeline of new importers and personal outreach, without hiring a sales team.</p>
+          <p class="sx-desc"><span class="uh">Under the hood</span>Searches the web for importers, reads their websites, scores the fit, writes the campaign with an LLM and sends it by email and WhatsApp — from one secured dashboard.</p>
+          <div class="fac"><span>Perception</span><span class="on">Language</span><span class="on">Memory</span><span class="on">Reasoning</span><span class="on">Action</span></div>
+          <div class="trace"><div class="trace-h mono"><span>cognitive trace</span><span>illustrative</span></div><ol>
+            <li><b>goal</b><span>find importers for a product line</span></li>
+            <li><b>search</b><span>web → candidate companies</span></li>
+            <li><b>read</b><span>company site → products, contacts</span></li>
+            <li><b>judge</b><span>fit score per lead</span></li>
+            <li><b>write</b><span>personalised email + WhatsApp</span></li>
+            <li><b>act</b><span>send via SMTP / Twilio · log lead</span></li>
+          </ol></div>
+          <div class="tags"><span>Groq LLM</span><span>Web research</span><span>Python</span><span>Twilio</span><span>SMTP</span></div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.arc{padding-block:clamp(100px,16vh,200px)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:18px}
+.legend span b{color:var(--ink);font-weight:600;margin-right:6px}
+.arc details{border-top:1px solid var(--faint)}.arc details:last-of-type{border-bottom:1px solid var(--faint)}
+.arc summary{list-style:none;display:grid;grid-template-columns:60px minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1fr) 30px;gap:20px;align-items:center;padding:20px 0;cursor:pointer;transition:padding .4s,background .4s}
+.arc summary::-webkit-details-marker{display:none}
+.arc summary:hover{padding-left:12px;background:rgba(241,241,238,.03)}
+.arc summary h3{font-size:clamp(19px,1.9vw,30px);font-stretch:108%;letter-spacing:-.015em}
+.arc summary .pl{font:300 26px var(--mono);transition:transform .4s;text-align:right}
+.arc details[open] .pl{transform:rotate(45deg)}
+.fd{display:flex;gap:4px}.fd i{width:20px;height:20px;border:1px solid var(--faint);font:500 9px/18px var(--mono);text-align:center;font-style:normal;color:rgba(241,241,238,.25)}
+.fd i.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.arc .body{display:grid;grid-template-columns:60px minmax(0,1.3fr) minmax(0,2fr);gap:20px;padding:0 0 24px}
+.arc .body p{margin:0;color:var(--dim);max-width:64ch}
+@media(max-width:900px){.arc summary{grid-template-columns:40px minmax(0,1fr) 30px}.arc summary .hm{display:none}.arc .body{grid-template-columns:1fr}.arc .body>span{display:none}}
+</style>
+<section class="arc wrap" id="archive">
+  <div class="mono lbl">(04) — Registry</div>
+  <div class="sec-h"><h2 class="split-w">More systems</h2><p class="rv">Products, client tools, research and robotics. Open a row for details.</p></div>
+  <div id="arcList"></div>
+</section>
+
+<style>
+.proc{padding-bottom:clamp(100px,16vh,200px)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--faint)}
+.step{padding:30px 24px 10px 0}
+.step svg{width:64px;height:64px;margin-bottom:28px;overflow:visible}
+.step svg *{fill:none;stroke:var(--ink);stroke-width:1}
+.step h3{font-size:clamp(22px,2vw,30px);font-stretch:110%;margin-bottom:10px}
+.step p{margin:0;color:var(--dim);font-size:15px}
+.step .mono{display:block;margin-bottom:14px}
+@media(max-width:800px){.steps{grid-template-columns:1fr 1fr;row-gap:20px}}@media(max-width:480px){.steps{grid-template-columns:1fr}}
+</style>
+<section class="proc wrap" id="process">
+  <div class="mono lbl">(05) — Process</div>
+  <div class="sec-h"><h2 class="split-w">How it goes</h2><p class="rv">Short loops, working software early, and you own everything at the end.</p></div>
+  <div class="steps">
+    <div class="step"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" class="draw"/><circle cx="32" cy="32" r="6" class="draw"/></svg><span class="mono">Week 0</span><h3>Map the work</h3><p>Trace the real workflow: who asks what, where knowledge lives, what must never go wrong.</p></div>
+    <div class="step"><svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" class="draw"/><path d="M4 60 60 4" class="draw"/></svg><span class="mono">Days, not months</span><h3>Prototype</h3><p>A working mind on your own questions or data, so we judge real behaviour instead of slides.</p></div>
+    <div class="step"><svg viewBox="0 0 64 64"><path d="M32 2 62 58H2Z" class="draw"/><path d="M32 22v20" class="draw"/></svg><span class="mono">Milestones</span><h3>Build &amp; ground</h3><p>Integrations, tests and guardrails: answers from your data only, human handover, a log for every action.</p></div>
+    <div class="step"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" class="draw"/><path d="M18 33l10 10 18-22" class="draw"/></svg><span class="mono">Handover</span><h3>Ship &amp; own</h3><p>Dockerized deployment, docs, source code in your name, and support while it settles in.</p></div>
+  </div>
+</section>
+
+<style>
+.stk{padding-bottom:clamp(100px,16vh,200px)}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--faint);border-left:1px solid var(--faint)}
+.scell{border-right:1px solid var(--faint);border-bottom:1px solid var(--faint);padding:24px;transition:background .4s,color .4s}
+.scell:hover{background:var(--ink);color:var(--bg)}.scell:hover .mono{color:var(--bg)}
+.scell ul{list-style:none;margin:14px 0 0;padding:0;font:600 clamp(18px,1.6vw,24px)/1.45 var(--disp);font-stretch:105%}
+@media(max-width:900px){.sgrid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.sgrid{grid-template-columns:1fr}}
+</style>
+<section class="stk wrap" id="stack">
+  <div class="mono lbl">(06) — Stack</div>
+  <div class="sec-h"><h2 class="split-w">Tools of the mind</h2><p class="rv">What I reach for, grouped by the faculty it serves.</p></div>
+  <div class="sgrid">
+    <div class="scell rvr"><span class="mono">Reasoning &amp; agents</span><ul><li>LangGraph · LangChain</li><li>OpenAI · Gemini · Groq</li><li>MCP servers · tool calling</li><li>Multi-agent on AWS</li></ul></div>
+    <div class="scell rvr"><span class="mono">Language &amp; memory</span><ul><li>RAG · vector stores</li><li>Fine-tuning (T5, LLMs)</li><li>Grounded extraction</li><li>Arabic &amp; English, dialects</li></ul></div>
+    <div class="scell rvr"><span class="mono">Perception · vision</span><ul><li>YOLO · OpenCV</li><li>PyTorch · Keras</li><li>Vision LLMs</li><li>Distributed training</li></ul></div>
+    <div class="scell rvr"><span class="mono">Perception · voice</span><ul><li>Twilio · Telnyx</li><li>ElevenLabs · Whisper</li><li>SIP · WebRTC</li><li>Realtime STT → TTS</li></ul></div>
+    <div class="scell rvr"><span class="mono">Action · channels</span><ul><li>WhatsApp Cloud API</li><li>ManyChat · Telegram</li><li>Meta Conversions API</li><li>Flutter · Next.js · React</li></ul></div>
+    <div class="scell rvr"><span class="mono">Body · infra &amp; robotics</span><ul><li>Python · FastAPI · NestJS</li><li>PostgreSQL · Redis · Docker</li><li>ROS2 · Webots</li><li>AVR · PID control</li></ul></div>
+  </div>
+</section>
+
+<style>
+.path{padding-bottom:clamp(100px,16vh,200px)}
+.tl{position:relative;padding-left:clamp(28px,5vw,80px)}
+.tl-line{position:absolute;left:6px;top:0;bottom:0;width:1px;background:var(--faint)}
+.tl-line i{position:absolute;inset:0;background:var(--ink);transform-origin:top;transform:scaleY(0)}
+.ti{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:28px 0;border-bottom:1px solid var(--faint);position:relative}
+.ti::before{content:"";position:absolute;left:calc(clamp(28px,5vw,80px)*-1 + 2px);top:38px;width:9px;height:9px;background:var(--bg);border:1px solid var(--ink);transform:rotate(45deg)}
+.ti h3{font-size:clamp(24px,2.6vw,40px);font-stretch:110%}
+.ti p{margin:8px 0 0;color:var(--dim);max-width:60ch}
+@media(max-width:700px){.ti{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="path wrap" id="path">
+  <div class="mono lbl">(07) — Path</div>
+  <div class="sec-h"><h2 class="split-w">The path so far</h2><p class="rv">Robotics first, then learning machines, then minds people pay for.</p></div>
+  <div class="tl">
+    <div class="tl-line"><i id="tlLine"></i></div>
+    <div class="ti rvr"><span class="mono">2025 — now</span><div><h3>Independent AI engineer</h3><p>Cognitive systems — agents, voice and vision — for clients in the UK, the Gulf and Egypt. One of them, WSS AI, runs in a UK company's daily workflow.</p></div></div>
+    <div class="ti rvr"><span class="mono">Sep 2025</span><div><h3>Virginia Tech — certificate</h3><p>Parallel and distributed training of large language models: data parallelism, fine-tuning and retrieval on a Slurm cluster.</p></div></div>
+    <div class="ti rvr"><span class="mono">Degree</span><div><h3>AAST — Intelligent Systems</h3><p>B.Sc. at the Arab Academy for Science, Technology &amp; Maritime Transport, College of Artificial Intelligence. Machine learning, NLP, computer vision and robotics.</p></div></div>
+    <div class="ti rvr"><span class="mono">Certificate</span><div><h3>Deep learning</h3><p>Udemy deep learning course: the maths and code of neural networks from scratch in Python.</p></div></div>
+    <div class="ti rvr"><span class="mono">Where it began</span><div><h3>Robotics &amp; embedded</h3><p>PCBs, AVR boards, line followers, maze solvers, swarm simulations and humanoid motion research — where sensing, control and code first met.</p></div></div>
+  </div>
+</section>
+
+<style>
+.ct{padding-block:clamp(90px,14vh,170px) 30px;border-top:1px solid var(--faint);background:var(--bg)}
+.ct-big{font:800 120px/.84 var(--disp);letter-spacing:-.04em;font-stretch:125%;margin:28px 0 40px;display:block;white-space:nowrap;overflow:hidden;padding-bottom:.04em}
+.ct-big span{display:inline-block}.ct-big .c{display:inline-block}
+.ct-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,.8fr);gap:30px;align-items:end}
+.ct-mail{font:600 clamp(18px,2vw,32px) var(--disp);font-stretch:105%;letter-spacing:-.02em;display:inline-block;position:relative;overflow-wrap:anywhere}
+.ct-mail::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:var(--heat);background-size:200% 100%;animation:heat 9s linear infinite;transform-origin:left;transition:transform .5s}
+.ct-mail:hover::after{transform:scaleX(.2)}
+.ct ul{list-style:none;margin:0;padding:0;display:grid}
+.ct li a{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--faint);font-size:17px}
+.ct li a span{transition:transform .4s}.ct li a:hover span{transform:translateX(6px) rotate(-45deg)}
+
+.bk{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,64px);border:1px solid var(--faint);background:rgba(8,8,8,.9);padding:clamp(20px,3vw,40px);margin-bottom:clamp(50px,8vh,90px);position:relative;scroll-margin-top:90px}
+.bk::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;background:var(--heat);background-size:200% 100%;animation:heat 9s linear infinite}
+.bk h3{font-size:clamp(28px,3vw,46px);font-stretch:112%;letter-spacing:-.03em;margin:10px 0 14px}
+.bk-intro p{color:var(--dim);margin:0 0 18px;max-width:42ch}
+.bk-pts{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px;font-size:15px}
+.bk-pts li{display:flex;gap:10px}.bk-pts li::before{content:"✓";color:var(--ink)}
+.bk-tz{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.bk-step{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 10px;display:flex;justify-content:space-between;gap:10px}
+.days,.slots{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:thin}
+.slots{flex-wrap:wrap;overflow:visible}
+.chip{flex:none;border:1px solid var(--faint);background:none;color:var(--ink);cursor:pointer;font:500 13px var(--mono);padding:10px 12px;min-height:44px;transition:background .25s,color .25s,border-color .25s;text-align:center}
+.chip small{display:block;font-size:10px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip[aria-pressed=true] small{color:rgba(5,5,5,.6)}
+.bk-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bk-form input,.bk-form select,.bk-form textarea{width:100%;background:#0b0b0b;border:1px solid var(--faint);color:var(--ink);font:16px Inter,sans-serif;padding:12px;min-height:46px;border-radius:0}
+.bk-form textarea{grid-column:1/-1;min-height:84px;resize:vertical}
+.bk-form select{grid-column:1/-1}
+.bk-form input:focus,.bk-form select:focus,.bk-form textarea:focus{outline:1px solid var(--ink);border-color:var(--ink)}
+.bk-go{grid-column:1/-1;justify-content:center;min-height:52px;font-size:13px}
+.bk-sum{grid-column:1/-1;font:500 12px var(--mono);color:var(--dim);margin:2px 0 0}
+.bk-done{display:none;border:1px solid var(--faint);padding:18px;margin-top:4px}
+.bk-done.on{display:block}
+.bk-done b{display:block;font:700 20px var(--disp);margin-bottom:6px}
+.bk-done pre{white-space:pre-wrap;font:12px/1.6 var(--mono);color:var(--dim);background:#0b0b0b;border:1px solid var(--faint);padding:12px;margin:12px 0}
+.bk-err{color:#ff6e6e;font:12px var(--mono);grid-column:1/-1;min-height:1em;margin:0}
+@media(max-width:900px){.bk{grid-template-columns:1fr}.bk-form{grid-template-columns:1fr}}
+.copy{margin-top:16px;color:var(--ink)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:clamp(70px,10vh,120px);padding-top:18px;border-top:1px solid var(--faint)}
+@media(max-width:800px){.ct-grid{grid-template-columns:1fr}}
+</style>
+<section class="ct" id="contact">
+  <div class="wrap">
+    <div class="mono lbl">(08) — Contact</div>
+    <span class="ct-big" id="ctBig" aria-hidden="true"><span id="ctTxt" class="split-c">LET’S THINK</span></span>
+    <div class="bk" id="book">
+      <div class="bk-intro">
+        <span class="mono">Free · 30 minutes · Google Meet</span>
+        <h3>Book a video call</h3>
+        <p>Tell me what you want an AI system to do for your business. In half an hour you'll know what's possible, what it takes and roughly what it costs.</p>
+        <ul class="bk-pts"><li>Your workflow mapped to a concrete AI system</li><li>An honest view of what's realistic</li><li>A clear next step: prototype, estimate or advice</li></ul>
+        <span class="bk-tz" id="bkTz">Times shown in your timezone</span>
+      </div>
+      <div>
+        <div class="bk-step"><span>1 · Pick a day</span></div>
+        <div class="days" id="bkDays" role="group" aria-label="Day"></div>
+        <div class="bk-step"><span>2 · Pick a time</span><span id="bkCairo"></span></div>
+        <div class="slots" id="bkSlots" role="group" aria-label="Time"></div>
+        <div class="bk-step"><span>3 · Your details</span></div>
+        <form class="bk-form" id="bkForm" novalidate>
+          <input id="bkName" type="text" placeholder="Your name" autocomplete="name" aria-label="Your name">
+          <input id="bkMail" type="email" placeholder="Email for the invite" autocomplete="email" aria-label="Email">
+          <select id="bkTopic" aria-label="Topic"><option>AI agent or chatbot (WhatsApp, website)</option><option>Voice AI / call center</option><option>Computer vision / cameras</option><option>Documents, reports or RAG</option><option>Something else</option></select>
+          <textarea id="bkNote" placeholder="In a sentence or two: what should the AI do?" aria-label="What should the AI do"></textarea>
+          <p class="bk-sum" id="bkSum">Pick a day and a time above.</p>
+          <p class="bk-err" id="bkErr" role="alert"></p>
+          <button class="btn solid bk-go" type="submit">Request this call →</button>
+        </form>
+        <div class="bk-done" id="bkDone" aria-live="polite">
+          <b>Almost done: send the request</b>
+          <span class="mono" style="text-transform:none">Your email app should open with the request ready to send. If it didn't, copy it and email it to abdelrahmandarwish27@gmail.com. I'll reply with a Google Meet invite.</span>
+          <pre id="bkText"></pre>
+          <button class="btn" type="button" id="bkCopy">Copy request</button>
+        </div>
+      </div>
+    </div>
+    <div class="ct-grid">
+      <div>
+        <p class="mono" style="margin:0 0 14px">Prefer email? Write to me directly.</p>
+        <a class="ct-mail" href="mailto:abdelrahmandarwish27@gmail.com">abdelrahmandarwish27@gmail.com</a><br>
+        <button class="btn copy mag" id="copyBtn" type="button">Copy email</button>
+      </div>
+      <ul>
+        <li><a href="https://github.com/darwiiiish" target="_blank" rel="noopener">GitHub <span>↗</span></a></li>
+        <li><a href="https://www.linkedin.com/in/a-mamdouh909/" target="_blank" rel="noopener">LinkedIn <span>↗</span></a></li>
+      </ul>
+      <div class="mono" style="display:grid;gap:6px;text-align:right"><span>Cairo — UTC+2</span><span>Arabic · English</span><span>Remote, worldwide</span></div>
+    </div>
+    <div class="foot mono"><span>© 2026 Abdelrahman Mamdouh</span><span>Cognitive intelligent systems</span><a href="#top" data-link>Back to top ↑</a></div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(hover: none)').matches;
+const DESK = matchMedia('(min-width: 901px)');
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hasG = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+let scrollY0 = 0, lenis = null;
+
+/* registry */
+const REG = [
+  ['Aesthetic clinic CRM', 'Healthcare', 'LMA', 'Flask · PostgreSQL · ManyChat', "One inbox for a clinic's WhatsApp and Instagram chats synced from ManyChat, with an appointment calendar, automated follow-ups and analytics for the front desk."],
+  ['Speech-to-speech translator', 'Voice · Open source', 'PLA', 'FastAPI · Gemini', 'Real-time voice translation: speech-to-text, an LLM and text-to-speech chained into one low-latency loop. Pinned on GitHub.'],
+  ['Financial goals coach', 'Fintech', 'PLMR', 'Django · React · Gemini', 'An AI money coach that walks users from onboarding to a goal plan, coaching and the finish line, reads uploaded receipts with vision, and computes dashboard metrics deterministically.'],
+  ['Restaurant chat platform', 'Hospitality', 'LMA', 'ManyChat · RBAC · Docker', 'Multi-tenant owners, restaurants and admins with granular permissions, live WhatsApp chat via webhooks, conversation assignment and a full audit log — paired with an agent that takes food orders in conversation.'],
+  ['Football prediction search', 'Sport · Retrieval', 'MR', 'Python · Vector store', 'The retrieval memory behind match questions: match data indexed in a vector store and served through a small API.'],
+  ['Meta CAPI sales grid', 'Retail · Attribution', 'A', 'Flask · SQLite · Meta API', "A spreadsheet-style grid for WhatsApp sales teams that formats phones to E.164, SHA-256 hashes customer data and streams purchases to Meta's Conversions API."],
+  ['Mindouh', 'Mobile · Wellbeing', 'PA', 'Flutter · Android', "Anti brain-rot app: set a reels budget and it closes only the reels screens of Instagram, YouTube, Facebook and Snapchat once it's spent. Fully local."],
+  ['Malnutrition detection', 'Health · Vision', 'PR', 'Keras CNN', 'A convolutional network that classifies malnutrition from photos, with a web page for uploading and testing images.'],
+  ['PID autotuner', 'Control · Optimisation', 'R', 'Python · CMA-ES', 'Finds PID gains for any system by scoring runs across practice and exam scenarios and searching with CMA-ES. Benchmarked against other optimisers.'],
+  ['Self-balancing biped', 'Robotics', 'PRA', 'Kinematics · PID · Sim', 'A wheeled-biped robot with linkage legs: forward kinematics, lift control, PID tuning and a full simulation before hardware.'],
+  ['Robots & embedded', 'Robotics · Hardware', 'PA', 'AVR · ATtiny · Webots', 'Maze solver with image processing, line follower, swarm robots seeking light in Webots, a welding arm, NAO humanoid motion analysis, and AVR boards with custom PCBs.'],
+  ['Container server manager', 'Infrastructure', 'A', 'Python · LXD · nginx', 'Splits a server into resource-limited LXD containers, installs a panel in each, wires networking and builds a web dashboard to manage them.'],
+  ['AI strategy & architecture', 'Consulting', 'R', 'Reports · Proposals', 'Researched AI transformation plans and system-architecture reports, including a Saudi business-services platform and a legal-firm management system, in Arabic and English.']
+];
+$('#arcList').innerHTML = REG.map((r, i) => `<details class="rvr"><summary><span class="mono">R/${String(i + 1).padStart(2, '0')}</span><h3>${esc(r[0])}</h3><span class="mono hm">${esc(r[1])}</span><span class="mono hm">${esc(r[3])}</span><span class="pl">+</span></summary><div class="body"><span></span><span class="mono">${esc(r[3])}</span><p>${esc(r[4])}</p></div></details>`).join('');
+
+/* fit the closing headline to the width */
+function fitHero() { const h = $('.h-name'), ln = $('.h-name .ln'); if (!h || !ln) return; h.style.fontSize = ''; if (ln.scrollWidth > ln.clientWidth + 1) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * ln.clientWidth / ln.scrollWidth * .98) + 'px'; }
+addEventListener('resize', fitHero); addEventListener('load', fitHero); document.fonts && document.fonts.ready.then(fitHero);
+function fitBig() { const box = $('#ctBig'), t = $('#ctTxt'); if (!box || !t) return; box.style.fontSize = '100px'; const w = t.getBoundingClientRect().width; if (w > 0) box.style.fontSize = (100 * box.clientWidth / w * .99) + 'px'; }
+addEventListener('resize', fitBig); addEventListener('load', fitBig); document.fonts && document.fonts.ready.then(fitBig);
+/* clock */
+const clk = $('#clock');
+const tick = () => { try { clk.textContent = new Intl.DateTimeFormat('en-GB', {hour:'2-digit', minute:'2-digit', second:'2-digit', timeZone:'Africa/Cairo'}).format(new Date()); } catch(e) {} };
+tick(); setInterval(tick, 1000);
+
+/* decode / scramble text */
+const GL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=<>/\\[]{}';
+function scramble(el, dur = 900) {
+  if (RM) return;
+  const fin = el.dataset.t || (el.dataset.t = el.textContent);
+  const th = [...fin].map((_, i) => (i / fin.length) * .7 + Math.random() * .3);
+  const t0 = performance.now(); cancelAnimationFrame(el._r);
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur);
+    el.textContent = [...fin].map((ch, i) => ch === ' ' || p >= th[i] ? ch : GL[(Math.random() * GL.length) | 0]).join('');
+    if (p < 1) el._r = requestAnimationFrame(step);
+  };
+  el._r = requestAnimationFrame(step);
+}
+
+/* split text */
+$$('.split-c').forEach(el => { el.innerHTML = [...el.textContent].map(c => `<span class="c">${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join(''); });
+fitBig(); fitHero();
+$$('.split-w').forEach(el => { el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="w"><span class="wi">${esc(w)}</span></span>`).join(' '); });
+const man = $('#manP');
+man.innerHTML = [...man.childNodes].map(n => {
+  const wrapped = n.textContent.split(/(\s+)/).map(w => /^\s+$/.test(w) || !w ? w : `<span class="mw">${esc(w)}</span>`).join('');
+  return n.nodeType === 1 ? `<em>${wrapped}</em>` : wrapped;
+}).join('');
+
+/* cursor */
+const ring = $('.ring');
+let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; });
+if (!touch) {
+  (function loop(){ rx += (mx - rx) * .16; ry += (my - ry) * .16; ring.style.transform = `translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
+  document.addEventListener('pointerover', e => ring.classList.toggle('link', !!e.target.closest('a,button,summary')));
+}
+if (!touch && !RM) $$('.mag').forEach(b => {
+  b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width/2) * .25}px,${(e.clientY - r.top - r.height/2) * .35}px)`; });
+  b.addEventListener('pointerleave', () => { b.style.transition = 'transform .5s cubic-bezier(.2,.8,.2,1),color .4s'; b.style.transform = ''; setTimeout(() => b.style.transition = '', 500); });
+});
+$('#copyBtn').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText('abdelrahmandarwish27@gmail.com'); b.textContent = 'Copied ✓'; } catch(err) { b.textContent = 'Select the address above'; }
+  setTimeout(() => b.textContent = 'Copy email', 2200);
+});
+
+/* dot grid */
+const gc = $('#grid'), gx = gc.getContext('2d');
+let GW, GH, dpr = Math.min(devicePixelRatio || 1, 2), gmx = -999, gmy = -999;
+const sizeGrid = () => { GW = innerWidth; GH = innerHeight; gc.width = GW * dpr; gc.height = GH * dpr; gx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+sizeGrid(); addEventListener('resize', sizeGrid);
+(function drawGrid(){
+  gmx += (mx - gmx) * .12; gmy += (my - gmy) * .12;
+  gx.clearRect(0, 0, GW, GH);
+  const s = 30, off = -(scrollY0 * .15) % s;
+  for (let y = off; y < GH + s; y += s) for (let x = 0; x < GW + s; x += s) {
+    const dx = x - gmx, dy = y - gmy, d = Math.hypot(dx, dy), f = Math.max(0, 1 - d / 180);
+    const px = x + (d ? dx / d : 0) * f * 8, py = y + (d ? dy / d : 0) * f * 8;
+    gx.fillStyle = `rgba(241,241,238,${.05 + f * .3})`;
+    const r = .7 + f * 1.1; gx.fillRect(px - r/2, py - r/2, r, r);
+  }
+  requestAnimationFrame(drawGrid);
+})();
+
+/* WebGL neural sphere */
+let sphere = null;
+if (typeof THREE !== 'undefined') {
+  try {
+    const cv = $('#gl');
+    const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, alpha: true});
+    const pr = Math.min(devicePixelRatio || 1, 2);
+    renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight, false);
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, .1, 100);
+    cam.position.z = 8;
+    const N = 7000, pos = new Float32Array(N * 3), rnd = new Float32Array(N);
+    for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.399963; pos[i*3] = Math.cos(th) * r * 2; pos[i*3+1] = y * 2; pos[i*3+2] = Math.sin(th) * r * 2; rnd[i] = Math.random(); }
+    const uni = {t: {value: 0}, burst: {value: 0}, pr: {value: pr}, intro: {value: 0}, morph: {value: 0}};
+    const VS = `uniform float t,burst,pr,intro,morph;attribute float rnd;varying float vA;
+      float fold(vec3 d){return sin(d.x*16.+sin(d.z*11.)*2.2+sin(d.y*7.))*sin(d.y*15.+sin(d.z*8.)*1.6)*sin(d.z*17.+d.x*6.+sin(d.y*9.));}
+      vec3 brain(vec3 q){vec3 d=normalize(q);
+        if(rnd<.09){return (vec3(d.x*.46,d.y*.2,d.z*.3)+vec3(0.,-.46,-.62))*1.85;}
+        float sx=d.x<0.?-1.:1.;vec3 b=vec3(sx*(.05+.44*pow(abs(d.x),.6)),d.y*.58,d.z*.92);
+        if(b.y<-.22)b.y=-.22+(b.y+.22)*.5;
+        b.y-=.3*smoothstep(.25,.85,abs(d.x))*smoothstep(-.05,-.55,d.y)*smoothstep(.75,.0,abs(d.z-.15));b.z+=.06*smoothstep(.3,.9,d.z);
+        b.x*=1.-.15*smoothstep(0.,-1.,d.z);
+        b*=1.+fold(d)*.035;return b*1.85;}
+      vec3 disp(vec3 q){float n=sin(q.x*2.1+t*.9)*sin(q.y*2.4+t*1.1)*sin(q.z*2.2+t*.7);vec3 base=mix(q*(1.0+n*.16),brain(q)*(1.0+n*.03),morph);vec3 p=base*intro;
+      vec3 dir=normalize(q+vec3(rnd-.5,fract(rnd*7.3)-.5,fract(rnd*13.1)-.5)*.8);return p+dir*burst*(1.5+rnd*5.0);}`;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('rnd', new THREE.BufferAttribute(rnd, 1));
+    const mat = new THREE.ShaderMaterial({uniforms: uni, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: VS + `varying float vH;void main(){vec3 dp=disp(position);vec3 u=normalize(position);vec3 c1=normalize(vec3(sin(t*.31),.4+.5*sin(t*.23),cos(t*.27)));vec3 c2=normalize(vec3(cos(t*.19+2.),-.2+.6*sin(t*.29+1.),sin(t*.21+4.)));vec3 c3=normalize(vec3(sin(t*.17+4.),.6*cos(t*.33),cos(t*.15+1.)));float a=max(max(exp(-pow(distance(u,c1),2.)*3.5),exp(-pow(distance(u,c2),2.)*4.5)*.9),exp(-pow(distance(u,c3),2.)*6.)*.8);vH=a*morph*(1.-min(burst,1.));vec4 mv=modelViewMatrix*vec4(dp,1.);gl_PointSize=min((1.1+rnd*2.2+morph*.5+vH*2.2)*pr*(7.0/-mv.z),5.*pr);gl_Position=projectionMatrix*mv;vA=(.25+.75*(1.-smoothstep(6.,10.,-mv.z)))*(1.-burst*.35)*mix(1.,.35+1.*smoothstep(-.05,.3,fold(normalize(position))),morph);}`,
+      fragmentShader: `varying float vA;varying float vH;
+        vec3 heat(float h){return h<.25?mix(vec3(.17,.35,1.),vec3(0.,.78,1.),h*4.):h<.5?mix(vec3(0.,.78,1.),vec3(.24,1.,.66),(h-.25)*4.):h<.75?mix(vec3(.24,1.,.66),vec3(1.,.88,.3),(h-.5)*4.):mix(vec3(1.,.88,.3),vec3(1.,.35,.24),(h-.75)*4.);}
+        void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;vec3 col=mix(vec3(.95),heat(vH)*1.25,smoothstep(.04,.22,vH));gl_FragColor=vec4(col,(vA+vH*1.6)*(1.-d*1.8));}`});
+    const group = new THREE.Group(); group.add(new THREE.Points(geo, mat));
+    /* synapses: short links between fibonacci neighbours that fire */
+    const S = 900, lp = new Float32Array(S * 6), lr = new Float32Array(S * 2), ls = new Float32Array(S * 2);
+    for (let k = 0; k < S; k++) {
+      const i = (Math.random() * (N - 60)) | 0, j = i + [21, 34, 55][k % 3], sd = Math.random();
+      for (let a = 0; a < 3; a++) { lp[k*6+a] = pos[i*3+a]; lp[k*6+3+a] = pos[j*3+a]; }
+      lr[k*2] = rnd[i]; lr[k*2+1] = rnd[j]; ls[k*2] = ls[k*2+1] = sd;
+    }
+    const lg = new THREE.BufferGeometry();
+    lg.setAttribute('position', new THREE.BufferAttribute(lp, 3)); lg.setAttribute('rnd', new THREE.BufferAttribute(lr, 1)); lg.setAttribute('seed', new THREE.BufferAttribute(ls, 1));
+    const lmat = new THREE.ShaderMaterial({uniforms: uni, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: VS + `attribute float seed;varying float vS;varying float vC;void main(){vS=seed;vC=rnd<.09?1.:0.;gl_Position=projectionMatrix*modelViewMatrix*vec4(disp(position),1.);}`,
+      fragmentShader: `uniform float t,burst,morph;varying float vS;varying float vC;void main(){if(morph>.01&&vC>.01&&vC<.99)discard;float f=pow(max(0.,sin(t*.8+vS*60.)),18.);gl_FragColor=vec4(vec3(1.),(.02+f*.45)*(1.-min(burst,1.)));}`});
+    group.add(new THREE.LineSegments(lg, lmat));
+    const wire = new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 1), new THREE.MeshBasicMaterial({color: 0xffffff, wireframe: true, transparent: true, opacity: .1}));
+    const rings = [];
+    [[2.75, .3, 0], [3.1, 1.2, .4], [3.6, -.5, 1.1]].forEach(([r, a, b]) => {
+      const pts = []; for (let i = 0; i <= 160; i++) { const k = i / 160 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(k) * r, Math.sin(k) * r, 0)); }
+      const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({color: 0xffffff, transparent: true, opacity: .16}));
+      l.rotation.set(a, b, 0); group.add(l); rings.push(l);
+    });
+    rings.forEach(r => group.remove(r));
+    scene.add(group);
+    const place = () => { const m = innerWidth < 800, ph = innerWidth < 520; group.userData.bx = m ? 0 : 1.75; group.userData.by = ph ? -1.45 : m ? -.55 : .6; group.userData.bs = ph ? .5 : m ? .62 : 1; };
+    place();
+    addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); place(); });
+    let tx = 0, ty = 0; const clockT = new THREE.Clock();
+    (function render(){
+      const t = clockT.getElapsedTime(); uni.t.value = t;
+      const sp = Math.min(scrollY0 / innerHeight, 3);
+      uni.burst.value = Math.max(0, sp - .15) * .9;
+      const u = group.userData, k = Math.min(sp, 1);
+      group.position.x = u.bx * (1 - k * .9); group.position.y = u.by + sp * .5;
+      group.scale.setScalar(u.bs * (1 + k * .25));
+      tx += ((my / innerHeight - .5) * .5 - tx) * .04; ty += ((mx / innerWidth - .5) * .8 - ty) * .04;
+      const mo = uni.morph.value; group.rotation.x = tx - .18 * mo; group.rotation.y = (t * .12) * (1 - mo) + (-1.3 + Math.sin(t * .22) * .4) * mo + ty;
+      wire.rotation.y = -t * .2; wire.rotation.z = t * .1;
+      rings.forEach((r, i) => r.rotation.z = t * (.05 + i * .03) * (i % 2 ? -1 : 1));
+      const op = Math.max(0, 1 - Math.max(0, sp - .5) * 1.4); cv.style.opacity = op;
+      if (op > 0) renderer.render(scene, cam);
+      requestAnimationFrame(render);
+    })();
+    sphere = uni;
+  } catch(e) { console.warn('webgl off', e); }
+}
+
+/* cognitive architecture diagram */
+const FAC = ['PERCEIVE', 'UNDERSTAND', 'REMEMBER', 'REASON', 'ACT', 'VERIFY'];
+const svg = $('#cogSvg'), C0 = 280, R0 = 190, TAU = Math.PI * 2;
+const ang = i => -Math.PI / 2 + i * TAU / 6;
+let sv = `<circle cx="280" cy="280" r="${R0}" fill="none" stroke="rgba(241,241,238,.14)"/>
+<defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b59ff"/><stop offset=".3" stop-color="#00c8ff"/><stop offset=".55" stop-color="#3dffa8"/><stop offset=".78" stop-color="#ffe14d"/><stop offset="1" stop-color="#ff5a3d"/><animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="14s" repeatCount="indefinite"/></linearGradient></defs>
+<circle id="cgArc" cx="280" cy="280" r="${R0}" fill="none" stroke="url(#hg)" stroke-width="1.8" transform="rotate(-90 280 280)" stroke-dasharray="${TAU * R0}" stroke-dashoffset="${TAU * R0}"/>
+<circle cx="280" cy="280" r="74" fill="#050505" stroke="rgba(241,241,238,.5)"/>
+<text x="280" y="276" text-anchor="middle" style="font-size:12px;font-weight:600">CONTEXT</text>
+<text x="280" y="294" text-anchor="middle" style="fill:rgba(241,241,238,.5);font-size:9px">world model</text>`;
+FAC.forEach((f, i) => {
+  const a = ang(i), x = C0 + Math.cos(a) * R0, y = C0 + Math.sin(a) * R0, lx = C0 + Math.cos(a) * (R0 + 44), ly = C0 + Math.sin(a) * (R0 + 44);
+  const anchor = Math.abs(Math.cos(a)) < .2 ? 'middle' : Math.cos(a) > 0 ? 'start' : 'end';
+  sv += `<line class="cg-sp" x1="${C0 + Math.cos(a) * 74}" y1="${C0 + Math.sin(a) * 74}" x2="${x}" y2="${y}" stroke="rgba(241,241,238,.18)" stroke-dasharray="3 5"/>
+  <g class="cg-node" data-i="${i}" style="cursor:pointer"><circle class="halo" cx="${x}" cy="${y}" r="22" fill="none" stroke="rgba(241,241,238,.35)" opacity="0"/><circle class="nd" cx="${x}" cy="${y}" r="7" fill="#050505" stroke="#f1f1ee"/>
+  <text x="${lx}" y="${ly + 4}" text-anchor="${anchor}">${String(i + 1).padStart(2, '0')} ${f}</text></g>`;
+});
+svg.innerHTML = sv;
+let cogI = 0;
+function setCog(i) {
+  cogI = i;
+  $$('.cg').forEach((c, k) => c.classList.toggle('on', k === i));
+  $$('#cgDots i').forEach((d, k) => d.classList.toggle('on', k <= i));
+  $$('.cg-node').forEach((n, k) => { $('.nd', n).setAttribute('fill', k <= i ? '#f1f1ee' : '#050505'); $('.nd', n).setAttribute('r', k === i ? 10 : 7); $('.halo', n).setAttribute('opacity', k === i ? 1 : 0); });
+  $$('.cg-sp').forEach((l, k) => { l.setAttribute('stroke', k === i ? '#f1f1ee' : 'rgba(241,241,238,.18)'); l.setAttribute('stroke-dasharray', k === i ? '0' : '3 5'); });
+  $('#cgArc').style.transition = 'stroke-dashoffset .6s ease'; $('#cgArc').setAttribute('stroke-dashoffset', TAU * R0 * (1 - (i + 1) / 6));
+  const h = $$('.cg h3')[i]; if (h && DESK.matches) scramble(h, 700);
+}
+setCog(0);
+
+/* ---------- system canvases ---------- */
+const rr = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
+const W = a => `rgba(241,241,238,${a})`;
+const lab = (c, s, x, y, al = 'left', a = .6, sz = 10, col = W) => { c.font = `500 ${sz}px "JetBrains Mono",monospace`; c.textAlign = al; c.fillStyle = col(a); c.fillText(s, x, y); };
+let ACC = [241, 241, 238], VID = null, HD = null, FD = null;
+try { fetch('horse.json').then(r => r.json()).then(j => HD = j).catch(() => {}); fetch('face2.json').then(r => r.json()).then(j => FD = j).catch(() => {}); } catch(e) {}
+const A = a => `rgba(${ACC[0]},${ACC[1]},${ACC[2]},${a})`, RED = a => `rgba(255,110,110,${a})`;
+const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+const clamp01 = x => Math.min(Math.max(x, 0), 1);
+
+/* WSS word-level data (illustrative comments) */
+const CMT = [
+  {col: 'LIKES', who: 412, text: 'creamy texture and not too sweet, the vanilla aftertaste lingers nicely', spans: [['creamy texture', 'TEXTURE', 1], ['not too sweet', 'SWEETNESS', 1], ['vanilla aftertaste', 'FLAVOUR', 1]], fake: 'smooth crunchy coating'},
+  {col: 'DISLIKES', who: 449, text: 'a little too salty at the end and the packaging is hard to open', spans: [['too salty', 'SALTINESS', -1], ['packaging is hard to open', 'PACKAGING', -1]], fake: 'bitter chocolate notes'},
+  {col: 'LIKES', who: 486, text: 'great rich flavour overall but honestly a bit too greasy for me', spans: [['great rich flavour', 'FLAVOUR', 1]], wrong: 'too greasy', fake: 'fresh fruity smell'}
+];
+const CATS = ['TEXTURE', 'SWEETNESS', 'FLAVOUR', 'SALTINESS', 'PACKAGING'];
+const clean = s => s.toLowerCase().replace(/[^a-z]/g, '');
+CMT.forEach(m => {
+  m.tok = m.text.split(' ');
+  let cs = 0; m.cs = m.tok.map(tk => { const v = cs; cs += tk.length + 1; return v; });
+  const find = sp => { const st = sp.split(' ').map(clean), tc = m.tok.map(clean); for (let i = 0; i <= tc.length - st.length; i++) if (st.every((s, k) => tc[i + k] === s)) return [i, i + st.length - 1]; return [0, 0]; };
+  m.sp = m.spans.map(([s, cat, pol]) => { const [a, b] = find(s), ch = m.text.indexOf(s); return {s, cat, pol, a, b, c0: ch, c1: ch + s.length}; });
+  if (m.wrong) { const [a, b] = find(m.wrong); m.wr = {a, b}; }
+  m.contrib = {}; m.sp.forEach(p => { const k = p.cat; m.contrib[k] = m.contrib[k] || [0, 0]; m.contrib[k][p.pol > 0 ? 0 : 1]++; });
+});
+const LAY = {};
+
+const V = {
+  words(c, w, h, t) {
+    const D = 10, n = Math.floor(t / D), ci = n % CMT.length, e = t % D, m = CMT[ci];
+    const fs = Math.max(15, Math.min(31, w / 22)), x0 = w * .07, maxW = w * .86, lh = fs * 2.7, y0 = h * .33;
+    const key = ci + '|' + Math.round(w) + '|' + Math.round(h);
+    let L = LAY[key];
+    if (!L) {
+      c.font = `400 ${fs}px Inter,sans-serif`;
+      const sp = c.measureText(' ').width; let x = x0, ln = 0;
+      L = m.tok.map(tk => { const tw = c.measureText(tk).width; if (x + tw > x0 + maxW && x > x0) { x = x0; ln++; } const o = {x, y: y0 + ln * lh, w: tw}; x += tw + sp; return o; });
+      LAY[key] = L;
+    }
+    const stages = ['READ', 'SPLIT INTO WORDS', 'LINK MEANING', 'FIND EVIDENCE', 'CHECK', 'GROUP TOPICS'], bounds = [0, 2, 3.2, 4.6, 6, 6.8, 99];
+    const ph = bounds.findIndex((b, i) => e >= b && e < bounds[i + 1]);
+    const sw = Math.min(130, (w - 32) / 6);
+    if (w < 560) { lab(c, `STEP ${ph + 1}/6 · ${stages[ph]}`, 16, 26, 'left', .95, 10); stages.forEach((s, i) => { c.fillStyle = i === ph ? A(.95) : W(i < ph ? .4 : .12); c.fillRect(16 + i * ((w - 32) / 6), 34, (w - 32) / 6 - 6, i === ph ? 2 : 1); }); } else
+    stages.forEach((s, i) => { const x = 16 + i * sw; lab(c, s, x, 26, 'left', i === ph ? .95 : i < ph ? .45 : .18, 9); c.fillStyle = i === ph ? A(.95) : W(i < ph ? .4 : .1); c.fillRect(x, 34, sw - 10, i === ph ? 2 : 1); });
+    const fade = e > 9.3 ? 1 - (e - 9.3) / .7 : 1; c.globalAlpha = clamp01(fade);
+    c.font = '600 10px "JetBrains Mono",monospace'; const bw = c.measureText(m.col).width + 16;
+    c.fillStyle = W(.95); c.fillRect(x0, h * .13, bw, 20); c.fillStyle = '#070707'; c.textAlign = 'left'; c.fillText(m.col, x0 + 8, h * .13 + 14);
+    lab(c, `taster #0${m.who} · what they wrote`, x0 + bw + 12, h * .13 + 14, 'left', .5, 10);
+    const shown = e < 2 ? Math.floor(e / 2 * m.text.length) : m.text.length;
+    const inSpan = i => m.sp.findIndex(p => i >= p.a && i <= p.b);
+    const extT = si => 4.6 + si * .45;
+    /* span highlight boxes */
+    m.sp.forEach((p, si) => { if (e < extT(si)) return; const a = ease((e - extT(si)) / .35); for (let i = p.a; i <= p.b; i++) { const o = L[i], nx = i < p.b && L[i + 1].y === o.y ? L[i + 1].x : o.x + o.w; c.fillStyle = A(.95 * a); c.fillRect(o.x - 4, o.y - fs * .98, (nx - o.x) + (i < p.b && L[i + 1].y === o.y ? 0 : 8), fs * 1.38); } });
+    if (m.wr && e >= 5.2) { c.setLineDash([4, 4]); c.strokeStyle = RED(.85); const A0 = L[m.wr.a], B = L[m.wr.b]; if (A0.y === B.y) c.strokeRect(A0.x - 4, A0.y - fs * .98, B.x + B.w - A0.x + 8, fs * 1.38); c.setLineDash([]); }
+    /* tokens */
+    for (let i = 0; i < m.tok.length; i++) {
+      const o = L[i], st = m.cs[i]; if (st >= shown) break;
+      const s = m.tok[i].slice(0, shown - st), k = inSpan(i), hi = k >= 0 && e >= extT(k);
+      let a = .92; if (e >= 3.2 && k < 0 && !(m.wr && i >= m.wr.a && i <= m.wr.b)) a = .92 - .55 * ease((e - 3.2) / .8);
+      c.font = `${hi ? 500 : 400} ${fs}px Inter,sans-serif`; c.textAlign = 'left'; c.fillStyle = hi ? '#070707' : W(a); c.fillText(s, o.x, o.y);
+      if (e >= 2 && e < 6.8) { const ta = ease((e - 2 - i * .05) / .3) * (e > 6 ? 1 - (e - 6) / .8 : 1); if (ta > 0) { c.strokeStyle = W(.14 * ta); c.strokeRect(o.x - 3, o.y - fs * .95, o.w + 6, fs * 1.32);  } }
+    }
+    if (e < 2) { const i = m.cs.findIndex((s, k) => shown < s + m.tok[k].length + 1); const k = i < 0 ? m.tok.length - 1 : i, o = L[k]; c.font = `400 ${fs}px Inter,sans-serif`; const px = o.x + c.measureText(m.tok[k].slice(0, Math.max(0, shown - m.cs[k]))).width; if (Math.sin(t * 12) > 0) { c.fillStyle = W(.9); c.fillRect(px + 2, o.y - fs * .8, 2, fs); } }
+    /* attention arcs */
+    if (e >= 3.2 && e < 7.6) m.sp.forEach((p, si) => {
+      const aa = ease((e - 3.2 - si * .3) / .6) * (e > 6.6 ? 1 - (e - 6.6) : 1); if (aa <= 0) return;
+      const H = L[p.b], hx = H.x + H.w / 2;
+      for (let i = p.a; i < p.b; i++) {
+        const o = L[i]; if (o.y !== H.y) continue;
+        const ox = o.x + o.w / 2, ht = 14 + Math.abs(hx - ox) * .28, top = o.y - fs * 1.05;
+        c.beginPath(); c.moveTo(ox, top); c.quadraticCurveTo((ox + hx) / 2, top - ht, hx, top); c.strokeStyle = A(.85 * aa); c.stroke();
+        c.beginPath(); c.arc(hx, top, 2, 0, 7); c.fillStyle = A(.95 * aa); c.fill();
+      }
+    });
+    /* grounding labels */
+    m.sp.forEach((p, si) => { const tt = extT(si); if (e < tt || e > 7.2) return; const a = ease((e - tt) / .4) * (e > 6.6 ? 1 - (e - 6.6) / .6 : 1); const A0 = L[p.a]; lab(c, `✓ found in comment [${p.c0}:${p.c1}]`, A0.x - 4, A0.y + fs * .78, 'left', .95 * a, 9, A); });
+    if (m.wr && e >= 5.6 && e < 7.6) { const A0 = L[m.wr.a]; lab(c, '✗ a complaint in the LIKES box → ignored', A0.x - 4, A0.y + fs * .78, 'left', .9 * (e > 7 ? 1 - (e - 7) / .6 : 1), 9, RED); }
+    /* model proposal rejected */
+    const lastY = L[L.length - 1].y + lh * .95;
+    if (e >= 5 && e < 7.8) {
+      const a = ease((e - 5) / .4) * (e > 7.2 ? 1 - (e - 7.2) / .6 : 1);
+      lab(c, 'AI suggested:', x0, lastY, 'left', .5 * a, 9);
+      c.font = `400 ${fs * .8}px Inter,sans-serif`; const tw = c.measureText(m.fake).width; const fx = x0 + 120;
+      c.globalAlpha = clamp01(fade) * a; c.strokeStyle = W(.5); c.setLineDash([3, 3]); c.strokeRect(fx - 6, lastY - fs * .8, tw + 12, fs * 1.15); c.setLineDash([]);
+      c.fillStyle = W(.75); c.textAlign = 'left'; c.fillText(m.fake, fx, lastY);
+      if (e >= 5.6) { const s = ease((e - 5.6) / .3); c.fillStyle = RED(.95); c.fillRect(fx - 6, lastY - fs * .25, (tw + 12) * s, 1.5); lab(c, '✗ nobody wrote this → dropped', fx + tw + 20, lastY, 'left', .95 * s, 9, RED); }
+      c.globalAlpha = clamp01(fade);
+    }
+    c.globalAlpha = 1;
+    /* category nodes + counts */
+    const cy = h * .84, full = Math.floor(n / CMT.length), rem = n % CMT.length, cnt = {};
+    CATS.forEach(k => cnt[k] = [0, 0]);
+    CMT.forEach((mm, k) => { const times = full + (k < rem ? 1 : 0); Object.entries(mm.contrib).forEach(([cat, v]) => { cnt[cat][0] += v[0] * times; cnt[cat][1] += v[1] * times; }); });
+    const nx = k => x0 + maxW * (k + .5) / CATS.length;
+    m.sp.forEach((p, si) => { const t0 = 6.8 + si * .25, t1 = t0 + 1; if (e >= t1) { cnt[p.cat][p.pol > 0 ? 0 : 1]++; return; } if (e < t0) return;
+      const q = ease((e - t0) / 1), A0 = L[p.a], sx = A0.x, sy = A0.y - fs * .3, tx = nx(CATS.indexOf(p.cat)), ty = cy - 12;
+      const x = sx + (tx - sx) * q, y = sy + (ty - sy) * q - Math.sin(q * Math.PI) * 40;
+      c.font = '500 9px "JetBrains Mono",monospace'; const s = p.s.length > 16 ? p.s.slice(0, 15) + '…' : p.s, tw = c.measureText(s).width + 12;
+      rr(c, x - tw / 2, y - 9, tw, 18, 9); c.fillStyle = A(.95); c.fill(); c.fillStyle = '#070707'; c.textAlign = 'center'; c.fillText(s, x, y + 3); });
+    c.beginPath(); c.moveTo(x0, cy - 34); c.lineTo(x0 + maxW, cy - 34); c.strokeStyle = W(.1); c.stroke();
+    lab(c, 'topics the AI found (+ liked / − disliked)', x0, cy - 42, 'left', .45, 9);
+    CATS.forEach((k, i) => { const x = nx(i), [pp, nn] = cnt[k], tot = pp + nn || 1, act = ph === 5 && m.sp.some(p => p.cat === k);
+      c.beginPath(); c.arc(x, cy - 12, act ? 5 : 3.5, 0, 7); c.fillStyle = act ? A(.95) : W(.5); c.fill();
+      lab(c, k, x, cy + 8, 'center', act ? .95 : .55, 9); lab(c, `+${pp}  −${nn}`, x, cy + 22, 'center', .75, 9);
+      const bw2 = Math.min(70, maxW / CATS.length - 16); c.fillStyle = W(.12); c.fillRect(x - bw2 / 2, cy + 29, bw2, 3); c.fillStyle = A(.9); c.fillRect(x - bw2 / 2, cy + 29, bw2 * pp / tot, 3); });
+  },
+  night(c, w, h, t) {
+    const v = VID, d = HD; if (!v) return;
+    const vw = v.videoWidth || 1280, vh = v.videoHeight || 720, sc = Math.max(w / vw, h / vh), ox = (w - vw * sc) / 2, oy = (h - vh * sc) / 2;
+    const g = c.createLinearGradient(0, h * .7, 0, h); g.addColorStop(0, 'rgba(5,5,5,0)'); g.addColorStop(1, 'rgba(5,5,5,.8)'); c.fillStyle = g; c.fillRect(0, h * .7, w, h * .3);
+    c.beginPath(); c.arc(22, 22, 4, 0, 7); c.fillStyle = Math.sin(t * 4) > 0 ? RED(.95) : RED(.25); c.fill();
+    lab(c, 'CAM-03 · NIGHT · LIVE', 34, 26, 'left', .9);
+    const ct = v.currentTime || 0, fi = Math.floor(ct * 24), bb = d && d.b[Math.min(d.b.length - 1, fi)];
+    const BEH = [[1.7, 3.0, 'walking in'], [3.0, 5.0, 'standing · alert'], [5.0, 6.0, 'lowering head'], [6.0, 8.0, 'eating hay'], [8.0, 9.5, 'walking out']];
+    const beh = (BEH.find(b => ct >= b[0] && ct < b[1]) || [0, 0, null])[2];
+    if (bb) {
+      const x = ox + bb[0] * vw * sc, y = oy + bb[1] * vh * sc, bw = (bb[2] - bb[0]) * vw * sc, bh = (bb[3] - bb[1]) * vh * sc, L = 16;
+      c.strokeStyle = A(.95); c.lineWidth = 1.6; c.beginPath();
+      [[x, y, 1, 1], [x + bw, y, -1, 1], [x, y + bh, 1, -1], [x + bw, y + bh, -1, -1]].forEach(([a, b, sx, sy]) => { c.moveTo(a + sx * L, b); c.lineTo(a, b); c.lineTo(a, b + sy * L); });
+      c.stroke(); c.lineWidth = 1; c.strokeStyle = A(.35); c.strokeRect(x, y, bw, bh);
+      c.font = '600 11px "JetBrains Mono",monospace'; const l1 = `horse  ${bb[4].toFixed(2)}`, tw1 = c.measureText(l1).width + 14;
+      c.fillStyle = A(.95); c.fillRect(x, y - 21, tw1, 19); c.fillStyle = '#070707'; c.textAlign = 'left'; c.fillText(l1, x + 7, y - 7);
+      if (beh) { const l2 = `behaviour: ${beh}`, tw2 = c.measureText(l2).width + 14; c.fillStyle = 'rgba(5,5,5,.75)'; c.fillRect(x, y + bh + 4, tw2, 19); c.fillStyle = A(.95); c.fillText(l2, x + 7, y + bh + 17); }
+    } else lab(c, 'stall empty · watching', w / 2, h / 2, 'center', .6, 11);
+    lab(c, 'AI trained on stable footage to understand horse behaviour', 18, h - 20, 'left', .85, 10);
+  },
+  taste(c, w, h, t) {
+    const v = VID, d = FD; if (!v) return;
+    const vw = v.videoWidth || 720, vh = v.videoHeight || 1000, sc = Math.max(w / vw, h / vh), ox = (w - vw * sc) / 2, oy = (h - vh * sc) / 2;
+    const ct = v.currentTime || 0, P = d && d.p[Math.min(d.p.length - 1, Math.floor(ct * 25))];
+    const pt = i => [ox + P[i * 2] / 1000 * vw * sc, oy + P[i * 2 + 1] / 1000 * vh * sc];
+    const EV = [[3.9, 0, 'AU26', 'jaw drop', 'mouth opens for a spoonful', [62, 66, 57]], [6.2, 0, 'CHEW', 'chewing', 'about one bite per second', [8, 57]],
+      [7.0, -1, 'AU15', 'lip corners dip', 'corners fall below lip centre', [48, 54]], [7.6, -1, 'AU4', 'brow lowerer', 'brows 36% lower, furrowed', [19, 21, 22, 24]],
+      [8.5, 0, 'AU18', 'lip pucker', 'mouth 19% narrower while chewing', [48, 54]], [9.6, -1, 'AU4', 'brow lowerer', 'furrow holds', [19, 21, 22, 24]],
+      [11.0, -1, 'no AU12', 'no smile', 'no smile, no cheek raise (AU6)', [48, 54]], [12.2, -1, 'AU4', 'brow lowerer', 'still furrowed at the end', [19, 21, 22, 24]]];
+    const col = vl => vl > 0 ? A : vl < 0 ? RED : W;
+    c.fillStyle = 'rgba(5,5,5,.25)'; c.fillRect(0, 0, w, h);
+    if (P) {
+      const groups = [[0, 16, 0], [17, 21, 0], [22, 26, 0], [27, 30, 0], [31, 35, 0], [36, 41, 1], [42, 47, 1], [48, 59, 1], [60, 67, 1]];
+      c.strokeStyle = W(.35); c.lineWidth = .8;
+      groups.forEach(([a, b, cl]) => { c.beginPath(); for (let i = a; i <= b; i++) { const [x, y] = pt(i); i === a ? c.moveTo(x, y) : c.lineTo(x, y); } if (cl) c.closePath(); c.stroke(); });
+      c.fillStyle = W(.85); for (let i = 0; i < 68; i++) { const [x, y] = pt(i); c.fillRect(x - 1.2, y - 1.2, 2.4, 2.4); }
+    }
+    const act = EV.filter(e => ct >= e[0] && ct < e[0] + 1.3).pop();
+    if (P && act) {
+      const pts = act[5].map(pt), cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length, k = ease((ct - act[0]) / .3), cl = col(act[1]);
+      c.beginPath(); c.arc(cx, cy, 10 + 8 * (1 - k), 0, 7); c.strokeStyle = cl(.95); c.lineWidth = 1.5; c.stroke(); c.lineWidth = 1;
+      const lx = cx > w / 2 ? Math.min(w - 210, cx + 70) : Math.max(16, cx - 260), ly = Math.max(70, cy - 40);
+      c.beginPath(); c.moveTo(cx, cy); c.lineTo(lx + (cx > w / 2 ? 0 : 194), ly + 20); c.strokeStyle = cl(.6); c.stroke();
+      c.fillStyle = 'rgba(5,5,5,.82)'; c.fillRect(lx, ly, 194, 44); c.fillStyle = cl(.95); c.fillRect(lx, ly, 3, 44);
+      lab(c, `${act[2]} · ${act[3]}`, lx + 12, ly + 18, 'left', .95, 11, cl); lab(c, act[4], lx + 12, ly + 34, 'left', .85, 10);
+    }
+    const last = EV.filter(e => ct >= e[0]).pop(), val = last ? last[1] : 0;
+    c.fillStyle = 'rgba(5,5,5,.6)'; c.fillRect(0, 0, w, 44);
+    lab(c, `reading: ${val > 0 ? 'positive' : val < 0 ? 'negative' : 'neutral'}`, 16, 26, 'left', .95, 11, col(val));
+    const T = 13.48, tx0 = 16, tw = w - 32, ty = h - 58;
+    c.fillStyle = 'rgba(5,5,5,.6)'; c.fillRect(0, ty - 26, w, 56);
+    c.fillStyle = W(.15); c.fillRect(tx0, ty, tw, 2); c.fillStyle = W(.7); c.fillRect(tx0, ty, tw * ct / T, 2);
+    EV.forEach(e => { const x = tx0 + tw * e[0] / T; c.fillStyle = col(e[1])(ct >= e[0] ? .95 : .35); c.fillRect(x - 1, ty - 6, 3, 14); });
+    lab(c, 'action-unit timeline', tx0, ty - 12, 'left', .6, 9);
+    if (ct > 12.4) { const bw = Math.min(260, w - 32); c.fillStyle = 'rgba(5,5,5,.88)'; c.fillRect(w - bw - 16, 56, bw, 66); lab(c, 'VERDICT', w - bw - 4, 76, 'left', .55, 9); c.font = '700 18px Archivo,sans-serif'; c.textAlign = 'left'; c.fillStyle = RED(.95); c.fillText('He doesn\u2019t like it · 4/10', w - bw - 4, 100); lab(c, 'no smile · brows furrowed · lips puckered', w - bw - 4, 114, 'left', .6, 9); }
+  },
+  chat(c, w, h, t) {
+    const pw = Math.min(w * .6, h * .52, 300), ph = Math.min(h * .88, pw * 2.05), px = (w - pw) / 2, py = (h - ph) / 2;
+    c.strokeStyle = W(.5); c.lineWidth = 1; rr(c, px, py, pw, ph, 26); c.stroke();
+    rr(c, px + pw/2 - 30, py + 8, 60, 6, 3); c.fillStyle = W(.25); c.fill();
+    c.beginPath(); c.moveTo(px, py + 58); c.lineTo(px + pw, py + 58); c.strokeStyle = W(.18); c.stroke();
+    c.beginPath(); c.arc(px + 30, py + 38, 11, 0, 7); c.fillStyle = W(.9); c.fill();
+    lab(c, 'GoalScorePro', px + 50, py + 36, 'left', .95, 11); lab(c, 'online · AI agent', px + 50, py + 49, 'left', .45, 9);
+    const msgs = [{u:1, s:'Who wins tonight?'}, {u:0, s:'Home 54% · Draw 26% · Away 20%', chart:1}, {u:1, voice:1}, {u:0, s:'Goal alerts are on for this match.'}, {u:1, s:'كم النتيجة الآن؟', rtl:1}, {u:0, s:'٢ - ١ في الدقيقة ٦٧', rtl:1}];
+    const cyc = 15, e = t % cyc, gap = 10, top = py + 72, bot = py + ph - 50;
+    c.save(); rr(c, px + 1, py + 59, pw - 2, ph - 108, 0); c.clip();
+    let items = [], y = 0;
+    msgs.forEach((m, i) => { const st = .6 + i * 1.9; if (e < st - (m.u ? 0 : .9)) return; const hh = m.chart ? 62 : 32; items.push({m, st, y, hh}); y += hh + gap; });
+    const shift = Math.max(0, y - (bot - top));
+    items.forEach(({m, st, y, hh}) => {
+      const a = ease((e - st) / .45), yy = top + y - shift + (1 - a) * 12;
+      c.globalAlpha = Math.max(0, a);
+      c.font = `400 ${pw < 240 ? 10 : 11}px Inter,sans-serif`;
+      const bw = m.voice ? pw * .58 : Math.min(pw * .86, c.measureText(m.s).width + 26), bx = m.u ? px + 12 : px + pw - 12 - bw;
+      if (e < st) { c.globalAlpha = 1; rr(c, px + pw - 64, yy, 52, 26, 13); c.fillStyle = W(.12); c.fill(); for (let k = 0; k < 3; k++) { c.beginPath(); c.arc(px + pw - 50 + k * 12, yy + 13, 2.6, 0, 7); c.fillStyle = A(.4 + .5 * (Math.sin(t * 8 - k) > 0)); c.fill(); } return; }
+      rr(c, bx, yy, bw, hh, 12);
+      if (m.u) { c.strokeStyle = W(.55); c.stroke(); } else { c.fillStyle = A(.95); c.fill(); }
+      c.fillStyle = m.u ? W(.92) : '#070707';
+      if (m.voice) { c.beginPath(); c.moveTo(bx + 14, yy + 10); c.lineTo(bx + 24, yy + 16); c.lineTo(bx + 14, yy + 22); c.fillStyle = W(.9); c.fill(); for (let k = 0; k < 22; k++) { const hgt = 3 + Math.abs(Math.sin(k * 1.7 + t * 3)) * 12; c.fillRect(bx + 34 + k * 4.2, yy + 16 - hgt / 2, 2, hgt); } }
+      else { c.direction = m.rtl ? 'rtl' : 'ltr'; c.textAlign = m.rtl ? 'right' : 'left'; c.fillText(m.s, m.rtl ? bx + bw - 13 : bx + 13, yy + 20); c.direction = 'ltr';
+        if (m.chart) [54, 26, 20].forEach((v, k) => { c.fillStyle = `rgba(7,7,7,${.85 - k * .25})`; c.fillRect(bx + 13, yy + 32 + k * 8, (bw - 26) * v / 54 * ease((e - st - .3) / .8), 4); }); }
+    });
+    c.restore(); c.globalAlpha = 1;
+    rr(c, px + 12, py + ph - 42, pw - 24, 28, 14); c.strokeStyle = W(.28); c.stroke(); lab(c, 'Message', px + 28, py + ph - 24, 'left', .35, 10);
+  },
+  detect(c, w, h, t) {
+    const vx = w / 2, vy = h * .18;
+    c.strokeStyle = W(.1);
+    c.strokeStyle = W(.06); for (let i = -4; i <= 4; i++) { c.beginPath(); c.moveTo(vx + i * w * .04, vy); c.lineTo(vx + i * w * .3, h); c.stroke(); }
+    for (let i = 0; i < 5; i++) { const yy = vy + Math.pow(i / 4, 2) * (h - vy); c.beginPath(); c.moveTo(0, yy); c.lineTo(w, yy); c.stroke(); }
+    const hx = w * .42 + Math.sin(t * .35) * w * .14, hy = h * .58, s = Math.min(w, h) * .0028;
+    c.fillStyle = W(.75);
+    for (let i = 0; i < 520; i++) {
+      const a = i * 2.39996, r2 = Math.sqrt((i % 260) / 260); let px, py;
+      if (i < 260) { px = hx + Math.cos(a) * r2 * 62 * s * 1.6; py = hy + Math.sin(a) * r2 * 26 * s * 1.6; }
+      else if (i < 360) { const k = (i - 260) / 100; px = hx + (55 + k * 34) * s * 1.6 * Math.sign(Math.sin(t * .35 + 1.6)) + Math.cos(a) * 6; py = hy - (k * 48) * s * 1.6 + Math.sin(a) * 6; }
+      else { const k = (i - 360) / 160, leg = i % 4, lx = [-44, -30, 34, 48][leg] * s * 1.6; px = hx + lx + Math.sin(t * 2 + leg) * 3 * k; py = hy + 18 * s * 1.6 + k * 48 * s * 1.6; }
+      c.fillRect(px, py, 1.3, 1.3);
+    }
+    const box = (x, y, bw, bh, label) => {
+      const L = 12; c.strokeStyle = W(.95); c.lineWidth = 1.2; c.beginPath();
+      [[x, y, 1, 1], [x + bw, y, -1, 1], [x, y + bh, 1, -1], [x + bw, y + bh, -1, -1]].forEach(([a, b, sx, sy]) => { c.moveTo(a + sx * L, b); c.lineTo(a, b); c.lineTo(a, b + sy * L); });
+      c.stroke(); c.lineWidth = 1; c.strokeStyle = W(.25); c.strokeRect(x, y, bw, bh);
+      c.font = '600 10px "JetBrains Mono",monospace'; const tw = c.measureText(label).width + 12; c.fillStyle = W(.95); c.fillRect(x, y - 18, tw, 16); c.fillStyle = '#070707'; c.textAlign = 'left'; c.fillText(label, x + 6, y - 6);
+    };
+    box(hx - 130 * s, hy - 110 * s, 260 * s, 190 * s, `horse #7  0.${96 + Math.round(Math.sin(t) * 2)}`);
+    box(w * .76, h * .62, w * .16, h * .14, 'water  0.91');
+    box(w * .06, h * .4, w * .13, h * .12, 'feeder  0.89');
+        c.beginPath(); c.arc(22, 22, 4, 0, 7); c.fillStyle = W(Math.sin(t * 4) > 0 ? .95 : .2); c.fill();
+    lab(c, 'CAM-03 · STALL 7 · REC', 34, 26, 'left', .85);
+    const ev = ['standing', 'walking', 'eating', 'drinking'][Math.floor(t / 4) % 4];
+    lab(c, `event  ${ev}`, w - 16, 26, 'right', .85);
+  },
+  wave(c, w, h, t) {
+    const turn = Math.floor(t / 3.2), sp = turn % 2, hand = turn % 6 >= 4, lanes = [['CALLER', h * .27], [hand ? 'HUMAN AGENT · TOOK OVER' : 'AI AGENT', h * .54]];
+    lanes.forEach(([n, y], i) => {
+      const act = sp === i; lab(c, n, 16, y - 44, 'left', act ? .95 : .4);
+      if (act) { c.beginPath(); c.arc(w - 22, y - 47, 3.5, 0, 7); c.fillStyle = W(.95); c.fill(); }
+      for (let x = 16; x < w - 16; x += 3) {
+        const k = (x - 16) / (w - 32), env = act ? Math.sin(k * Math.PI) * (.4 + .6 * Math.abs(Math.sin(k * 9 + t * 5))) : .04;
+        const a = env * (Math.sin(x * .31 + t * 14) * .5 + Math.sin(x * .07 - t * 6) * .5) * 34;
+        c.fillStyle = act ? (i ? A(.9) : W(.85)) : W(.25); c.fillRect(x, y - Math.abs(a) - 1, 1.6, Math.abs(a) * 2 + 2);
+      }
+    });
+    const words = sp === 0 ? 'I need to move my booking to Thursday' : hand ? 'Sure, I have your details here, one moment' : 'Of course. Which booking would you like to move?';
+    const shown = Math.floor(((t % 3.2) / 2.4) * words.length);
+    c.font = '400 13px Inter,sans-serif'; c.textAlign = 'left'; c.fillStyle = W(.85); c.fillText(words.slice(0, shown), 16, h * .7);
+    lab(c, 'what the AI hears, live', 16, h * .7 - 20, 'left', .45, 9);
+    const nodes = ['HEAR', 'THINK', 'SPEAK'], ny = h * .85;
+    nodes.forEach((nd, i) => { const x = w * (.25 + i * .25); c.strokeStyle = W(.55); rr(c, x - 28, ny - 13, 56, 26, 13); c.stroke(); lab(c, nd, x, ny + 4, 'center', .9); if (i < 2) { c.beginPath(); c.moveTo(x + 32, ny); c.lineTo(x + w * .25 - 32, ny); c.strokeStyle = W(.25); c.stroke(); const p = (t * .8 + i * .5) % 1; c.fillStyle = A(.95); c.fillRect(x + 32 + p * (w * .25 - 64), ny - 1.5, 6, 3); } });
+    if (hand) { const a = .5 + .5 * Math.sin(t * 6); c.fillStyle = A(.95 * a); c.font = '600 10px "JetBrains Mono",monospace'; c.textAlign = 'right'; c.fillText('HANDOFF → STAFF', w - 16, 24); }
+    lab(c, `call 00:${String(Math.floor(t) % 60).padStart(2, '0')} · recording`, 16, 24, 'left', .55);
+  },
+  face(c, w, h, t) {
+    const cx = w / 2, cy = h * .52, R = Math.min(w * .9, h) * .3, s = (Math.sin(t * .8) + 1) / 2;
+    if (!V.fp) { V.fp = []; for (let i = 0; i < 60; i++) { const a = i / 60 * TAU; V.fp.push([Math.cos(a) * .82, Math.sin(a) * 1.08]); } }
+    const P = (x, y) => [cx + x * R, cy + y * R];
+    c.strokeStyle = W(.18); c.beginPath(); V.fp.forEach(([x, y], i) => { const [a, b] = P(x, y); i ? c.lineTo(a, b) : c.moveTo(a, b); }); c.closePath(); c.stroke();
+    c.fillStyle = W(.8); V.fp.forEach(([x, y]) => { const [a, b] = P(x, y); c.fillRect(a - 1, b - 1, 2, 2); });
+    /* mesh lines from contour to features */
+    const brow = .05 * s;
+    [-1, 1].forEach(d => {
+      c.beginPath(); for (let i = 0; i <= 8; i++) { const k = i / 8, [a, b] = P(d * (.15 + k * .38), -.42 - brow - Math.sin(k * Math.PI) * .07); i ? c.lineTo(a, b) : c.moveTo(a, b); c.fillRect(a - 1, b - 1, 2, 2); } c.strokeStyle = W(.45); c.stroke();
+      const eh = .07 - s * .025; c.beginPath(); for (let i = 0; i <= 16; i++) { const k = i / 16 * TAU, [a, b] = P(d * .34 + Math.cos(k) * .14, -.22 + Math.sin(k) * eh); i ? c.lineTo(a, b) : c.moveTo(a, b); } c.stroke();
+      const [ex, ey] = P(d * .34, -.22); c.beginPath(); c.arc(ex, ey, 2.5, 0, 7); c.fillStyle = W(.95); c.fill(); c.fillStyle = W(.8);
+    });
+    c.beginPath(); const [n1, n2] = P(0, -.15), [n3, n4] = P(-.08, .2), [n5, n6] = P(.08, .2); c.moveTo(n1, n2); c.lineTo(n3, n4); c.lineTo(n5, n6); c.strokeStyle = W(.4); c.stroke();
+    c.beginPath(); for (let i = 0; i <= 20; i++) { const k = i / 20, x = -.3 + k * .6, y = .52 - (s * .1 - .02) * Math.pow(2 * k - 1, 2); const [a, b] = P(x, y); i ? c.lineTo(a, b) : c.moveTo(a, b); c.fillRect(a - 1, b - 1, 2, 2); } c.strokeStyle = A(.9); c.stroke();
+    const tag = (txt, fx, fy, tx2, ty2, al) => { const [a, b] = P(fx, fy); c.beginPath(); c.moveTo(a, b); c.lineTo(tx2, ty2); c.strokeStyle = W(.3); c.stroke(); c.beginPath(); c.arc(a, b, 3.5, 0, 7); c.strokeStyle = A(.95); c.stroke(); lab(c, txt, tx2 + (al === 'left' ? 6 : -6), ty2 + 3, al, .85); };
+    tag(`smile (AU12)  ${(s * .9).toFixed(2)}`, .3, .46, Math.min(w * .78, w - 170), h * .76, 'left');
+    tag(`cheeks lift (AU6)  ${(s * .7).toFixed(2)}`, .4, .05, Math.min(w * .8, w - 170), h * .34, 'left');
+    tag(`frown (AU4)  ${((1 - s) * .6).toFixed(2)}`, -.3, -.48, Math.max(w * .2, 150), h * .2, 'right');
+        c.font = '800 34px Archivo,sans-serif'; c.textAlign = 'right'; c.fillStyle = A(.95); c.fillText((3.5 + s * 5.2).toFixed(1), w - 16, 46); lab(c, 'enjoyment score / 10', w - 16, 62, 'right', .5);
+    lab(c, s > .55 ? 'reading: genuinely enjoying it' : 'reading: neutral', 16, 26, 'left', .85);
+  },
+  graph(c, w, h, t) {
+    const cx = w / 2, cy = h * .52, rx = w * .5 - 70, ry = h * .32, ns = ['find buyers', 'read their website', 'judge the fit', 'write the email', 'send it', 'WhatsApp them', 'follow up'];
+    const act = Math.floor(t / 1.4) % ns.length;
+    ns.forEach((nd, i) => {
+      const a = i / ns.length * TAU - Math.PI / 2 + Math.sin(t * .2) * .05, x = cx + Math.cos(a) * rx, y = cy + Math.sin(a) * ry, on = i === act;
+      c.beginPath(); c.moveTo(cx, cy); c.lineTo(x, y); c.strokeStyle = on ? A(.8) : W(.14); c.setLineDash(on ? [] : [3, 4]); c.stroke(); c.setLineDash([]);
+      if (on) { const p = (t / 1.4) % 1, d = p < .5 ? p * 2 : 2 - p * 2; c.fillStyle = A(.95); c.beginPath(); c.arc(cx + (x - cx) * d, cy + (y - cy) * d, 3.5, 0, 7); c.fill(); }
+      c.font = '500 10px "JetBrains Mono",monospace'; const tw = c.measureText(nd).width + 16;
+      rr(c, x - tw / 2, y - 12, tw, 24, 12); if (on) { c.fillStyle = A(.95); c.fill(); } else { c.fillStyle = '#080808'; c.fill(); c.strokeStyle = W(.45); c.stroke(); }
+      c.fillStyle = on ? '#070707' : W(.85); c.textAlign = 'center'; c.fillText(nd, x, y + 3.5);
+    });
+    rr(c, cx - 62, cy - 22, 124, 44, 6); c.fillStyle = '#080808'; c.fill(); c.strokeStyle = W(.9); c.stroke();
+    c.font = '800 13px Archivo,sans-serif'; c.fillStyle = W(.95); c.textAlign = 'center'; c.fillText('SALES AGENT', cx, cy + 4);
+    lab(c, `step ${act + 1}/${ns.length} · ${ns[act]}`, 16, 24, 'left', .7);
+  }
+};
+const cvs = $$('.sx-vis canvas'), vis = new Set();
+const ro = new ResizeObserver(es => es.forEach(e => { const cv = e.target, r = cv.getBoundingClientRect(); cv.width = Math.max(1, r.width * dpr); cv.height = Math.max(1, r.height * dpr); cv._w = r.width; cv._h = r.height; }));
+cvs.forEach(cv => ro.observe(cv));
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)), {rootMargin: '100px'});
+cvs.forEach(cv => io.observe(cv));
+const t0 = performance.now(); const starts = new Map();
+(function drawV(){
+  const now = (performance.now() - t0) / 1000;
+  vis.forEach(cv => {
+    const art = cv.closest('.sx'); if (DESK.matches && !art.classList.contains('on')) return;
+    if (!cv._w) return;
+    const t = RM ? 4.5 : now - (starts.get(cv) || 0);
+    ACC = cv._acc || (cv._acc = hex(cv.dataset.acc || '#f1f1ee'));
+    VID = cv._vid === undefined ? (cv._vid = cv.parentElement.querySelector('video')) : cv._vid;
+    const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, cv._w, cv._h);
+    try { V[cv.dataset.v](c, cv._w, cv._h, Math.max(0, t)); } catch(e) {}
+  });
+  requestAnimationFrame(drawV);
+})();
+
+/* traces */
+const arts = $$('.sx');
+arts.forEach(a => $$('.trace li span', a).forEach(s => s.dataset.full = s.textContent));
+let traceTok = 0;
+function typeTrace(art) {
+  const my = ++traceTok, lis = $$('.trace li', art);
+  if (RM) return;
+  lis.forEach(li => { li.classList.add('hid'); li.classList.remove('cur'); $('span', li).textContent = ''; });
+  let i = 0;
+  const line = () => {
+    if (my !== traceTok || i >= lis.length) return;
+    const li = lis[i], sp = $('span', li), full = sp.dataset.full; li.classList.remove('hid'); li.classList.add('cur');
+    let k = 0;
+    const ch = () => { if (my !== traceTok) return; k += 3; sp.textContent = full.slice(0, k); if (k < full.length) setTimeout(ch, 14); else { li.classList.remove('cur'); i++; setTimeout(line, 160); } };
+    ch();
+  };
+  setTimeout(line, 350);
+}
+let sysI = 0;
+function setSys(i, force) {
+  if (i === sysI && !force) return;
+  sysI = i;
+  arts.forEach((a, k) => a.classList.toggle('on', k === i));
+  $$('.ix').forEach((b, k) => b.classList.toggle('on', k === i));
+  $('#sysCount').textContent = String(i + 1).padStart(2, '0') + ' / 06';
+  const a = arts[i], cv = $('canvas', a); starts.set(cv, (performance.now() - t0) / 1000);
+  $$('.sx video').forEach(v => { try { if (a.contains(v)) { v.currentTime = 0; v.play().catch(() => {}); } else v.pause(); } catch(e) {} });
+  scramble($('h3', a), 800); typeTrace(a);
+  if (hasG && !RM) {
+    gsap.fromTo($('.sx-vis', a), {clipPath: 'inset(0 0 100% 0)'}, {clipPath: 'inset(0 0 0% 0)', duration: 1.1, ease: 'expo.out'});
+    gsap.fromTo($$('.sx-info > *', a), {y: 26, opacity: 0}, {y: 0, opacity: 1, duration: .8, stagger: .05, ease: 'power3.out'});
+  }
+}
+
+addEventListener('scroll', () => scrollY0 = scrollY, {passive: true});
+const tv = $('#tasteVid'); if (tv) tv.addEventListener('ended', () => setTimeout(() => { if (tv.closest('.sx').classList.contains('on') || !DESK.matches) { tv.currentTime = 0; tv.play().catch(() => {}); } }, 4000));
+
+
+/* booking: slots in Cairo working hours, shown in the visitor's timezone */
+{
+  const MAIL = 'abdelrahmandarwish27@gmail.com', HOURS = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+  const tzOff = utc => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone: 'Africa/Cairo', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'}).formatToParts(new Date(utc)).map(x => [x.type, x.value])); return Date.UTC(+p.year, p.month - 1, +p.day, +p.hour % 24, +p.minute) - utc; };
+  const cairo = (y, m, d, h) => { const g = Date.UTC(y, m, d, h, 0); return g - tzOff(g - tzOff(g)); };
+  let local = 'your timezone'; try { local = Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, ' '); } catch(e) {}
+  $('#bkTz').textContent = 'Times shown in ' + local;
+  const now = Date.now(), days = [];
+  const cn = new Intl.DateTimeFormat('en-US', {timeZone: 'Africa/Cairo', year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short'});
+  for (let k = 1; days.length < 10 && k < 20; k++) {
+    const p = Object.fromEntries(cn.formatToParts(new Date(now + k * 864e5)).map(x => [x.type, x.value]));
+    if (p.weekday === 'Fri') continue;
+    days.push({y: +p.year, m: +p.month - 1, d: +p.day});
+  }
+  const fD = new Intl.DateTimeFormat(undefined, {weekday: 'short'}), fN = new Intl.DateTimeFormat(undefined, {day: 'numeric', month: 'short'});
+  const fT = new Intl.DateTimeFormat(undefined, {hour: 'numeric', minute: '2-digit'}), fC = new Intl.DateTimeFormat('en-GB', {timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit'});
+  const fFull = new Intl.DateTimeFormat(undefined, {weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'});
+  let selD = 0, selT = null;
+  const daysEl = $('#bkDays'), slotsEl = $('#bkSlots');
+  daysEl.innerHTML = days.map((d, i) => { const t = new Date(cairo(d.y, d.m, d.d, 12)); return `<button type="button" class="chip" data-d="${i}" aria-pressed="${i === 0}"><small>${esc(fD.format(t))}</small>${esc(fN.format(t))}</button>`; }).join('');
+  const renderSlots = () => {
+    const d = days[selD];
+    slotsEl.innerHTML = HOURS.map(h => { const u = cairo(d.y, d.m, d.d, h); return `<button type="button" class="chip" data-u="${u}" aria-pressed="${selT === u}">${esc(fT.format(new Date(u)))}</button>`; }).join('');
+    $('#bkCairo').textContent = 'Cairo 11:00–21:00';
+  };
+  const summary = () => { $('#bkSum').textContent = selT ? `Selected: ${fFull.format(new Date(selT))} (${fC.format(new Date(selT))} Cairo) · 30 min` : 'Pick a day and a time above.'; };
+  daysEl.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; selD = +b.dataset.d; selT = null; $$('.chip', daysEl).forEach(c => c.setAttribute('aria-pressed', c === b)); renderSlots(); summary(); });
+  slotsEl.addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; selT = +b.dataset.u; $$('.chip', slotsEl).forEach(c => c.setAttribute('aria-pressed', c === b)); summary(); });
+  renderSlots();
+  $('#bkForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('#bkName').value.trim(), mail = $('#bkMail').value.trim(), topic = $('#bkTopic').value, note = $('#bkNote').value.trim(), err = $('#bkErr');
+    if (!selT) { err.textContent = 'Pick a time first.'; return; }
+    if (!name) { err.textContent = 'Add your name.'; return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { err.textContent = 'Add a valid email so I can send the invite.'; return; }
+    err.textContent = '';
+    const when = `${fFull.format(new Date(selT))} (${fC.format(new Date(selT))} Cairo time)`;
+    const body = `Hi Abdelrahman,\n\nI'd like to book a 30-minute video call.\n\nWhen: ${when}\nName: ${name}\nEmail: ${mail}\nTopic: ${topic}\n\nWhat I want the AI to do:\n${note || '(will explain on the call)'}\n\nPlease send a Google Meet invite.`;
+    $('#bkText').textContent = body;
+    $('#bkDone').classList.add('on');
+    try { window.location.href = `mailto:${MAIL}?subject=${encodeURIComponent('Video call request — ' + when)}&body=${encodeURIComponent(body)}`; } catch(x) {}
+  });
+  $('#bkCopy').addEventListener('click', async ev => { const b = ev.currentTarget; try { await navigator.clipboard.writeText($('#bkText').textContent); b.textContent = 'Copied ✓'; } catch(x) { b.textContent = 'Select the text above'; } setTimeout(() => b.textContent = 'Copy request', 2200); });
+}
+/* ---------- preloader + GSAP ---------- */
+const pre = $('#pre');
+if (!hasG || RM) {
+  pre.remove();
+  if (sphere) { sphere.intro.value = 1; sphere.morph.value = 1; }
+  $$('.mw').forEach(m => m.style.opacity = 1);
+  $$('[data-n]').forEach(b => b.textContent = b.dataset.n + (b.dataset.s || ''));
+} else {
+  gsap.registerPlugin(ScrollTrigger);
+  lenis = new Lenis({lerp: .09, smoothWheel: true});
+  lenis.on('scroll', e => { scrollY0 = e.scroll; ScrollTrigger.update(); });
+  gsap.ticker.add(tm => lenis.raf(tm * 1000)); gsap.ticker.lagSmoothing(0);
+  $$('[data-link]').forEach(a => a.addEventListener('click', e => { const id = a.getAttribute('href'); if (id.startsWith('#')) { e.preventDefault(); lenis.scrollTo(id === '#top' ? 0 : id, {duration: 1.6}); } }));
+
+  lenis.stop();
+  gsap.set('.h-name .c', {yPercent: 115});
+  gsap.set('.hero .rv', {opacity: 0, y: 20});
+  const logs = ['booting perception', 'loading world model', 'linking memory', 'aligning reasoning', 'grounding answers', 'online'];
+  const o = {v: 0};
+  pre.style.animation = 'none'; gsap.set(pre, {clipPath: 'inset(0 0 0% 0)'});
+  const intro = gsap.timeline();
+  intro.to(o, {v: 100, duration: 2.2, ease: 'power2.inOut', onUpdate() { const v = Math.round(o.v); $('#preN').textContent = String(v).padStart(3, '0'); $('#preBar').style.width = v + '%'; $('#preLog').textContent = logs[Math.min(5, Math.floor(v / 17))]; }})
+    .to('#pre .pre-in', {opacity: 0, y: -30, duration: .5, ease: 'power2.in'})
+    .to(pre, {clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut', onComplete() { pre.remove(); lenis.start(); ScrollTrigger.refresh(); }}, '-=.1')
+    .to('.h-name .c', {yPercent: 0, duration: 1.3, stagger: .035, ease: 'expo.out'}, '-=.55')
+    .to('.hero .rv', {opacity: 1, y: 0, duration: 1, stagger: .08, ease: 'power3.out'}, '<.2');
+  if (sphere) { intro.to(sphere.intro, {value: 1, duration: 2.4, ease: 'expo.out'}, '<-.6'); intro.to(sphere.morph, {value: 1, duration: 2.6, ease: 'power2.inOut'}, '<1.2'); }
+
+  gsap.to('.h-name', {yPercent: 30, opacity: .2, ease: 'none', scrollTrigger: {trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true}});
+  $$('.rv').filter(e => !e.closest('.hero')).forEach(el => gsap.from(el, {opacity: 0, y: 30, duration: 1.1, ease: 'power3.out', scrollTrigger: {trigger: el, start: 'top 88%'}}));
+  $$('.lbl').forEach(el => gsap.from(el, {opacity: 0, x: -12, duration: .8, scrollTrigger: {trigger: el, start: 'top 90%'}}));
+  $$('.split-w').forEach(el => gsap.from($$('.wi', el), {yPercent: 110, rotate: 4, duration: 1.2, stagger: .07, ease: 'expo.out', scrollTrigger: {trigger: el, start: 'top 85%'}}));
+  ScrollTrigger.batch('.rvr', {start: 'top 92%', onEnter: b => gsap.from(b, {opacity: 0, y: 40, duration: 1, stagger: .06, ease: 'power3.out', overwrite: true})});
+  gsap.to('.mw', {opacity: 1, stagger: .1, ease: 'none', scrollTrigger: {trigger: '#manP', start: 'top 78%', end: 'bottom 50%', scrub: .6}});
+  $$('[data-n]').forEach(b => { const n = +b.dataset.n, s = b.dataset.s || '', c = {v: 0};
+    ScrollTrigger.create({trigger: b, start: 'top 88%', once: true, onEnter: () => gsap.to(c, {v: n, duration: 2, ease: 'power3.out', onUpdate: () => b.textContent = Math.round(c.v) + s})}); });
+
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    const cogST = ScrollTrigger.create({trigger: '.cog-pin', pin: true, start: 'top top', end: () => '+=' + innerHeight * 3.2,
+      onUpdate: s => { const i = Math.min(5, Math.floor(s.progress * 6)); if (i !== cogI) setCog(i); }});
+    $$('.cg-node').forEach(n => n.addEventListener('click', () => { const i = +n.dataset.i; lenis.scrollTo(cogST.start + (i + .5) / 6 * (cogST.end - cogST.start), {duration: 1.2}); }));
+    const sysST = ScrollTrigger.create({trigger: '#sysPin', pin: true, start: 'top top', end: () => '+=' + innerHeight * 5,
+      onUpdate: s => { $('#sysBar').style.transform = `scaleY(${s.progress})`; setSys(Math.min(5, Math.floor(s.progress * 6))); }});
+    $$('.ix').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; lenis.scrollTo(sysST.start + (i + .5) / 6 * (sysST.end - sysST.start), {duration: 1.2}); }));
+    ScrollTrigger.create({trigger: '#sysPin', start: 'top 60%', once: true, onEnter: () => setSys(sysI, true)});
+  });
+  mm.add('(max-width: 900px)', () => {
+    $$('.cg').forEach((c, i) => { gsap.from(c, {opacity: 0, y: 30, duration: 1, scrollTrigger: {trigger: c, start: 'top 88%'}}); ScrollTrigger.create({trigger: c, start: 'top 70%', end: 'bottom 70%', onToggle: st => { if (st.isActive) setCog(i); }}); });
+    arts.forEach(a => ScrollTrigger.create({trigger: a, start: 'top 75%', once: true, onEnter: () => { starts.set($('canvas', a), (performance.now() - t0) / 1000); scramble($('h3', a), 800); const v = $('video', a); if (v) { try { v.currentTime = 0; v.play().catch(() => {}); } catch(e) {} } }}));
+  });
+
+  $$('.step').forEach((s, i) => { const d = $$('.draw', s); d.forEach(p => { const L = p.getTotalLength ? p.getTotalLength() : 200; gsap.set(p, {strokeDasharray: L, strokeDashoffset: L}); });
+    gsap.to(d, {strokeDashoffset: 0, duration: 1.6, delay: i * .15, ease: 'power2.inOut', scrollTrigger: {trigger: s, start: 'top 85%'}});
+    gsap.from(s.querySelectorAll('h3,p,.mono'), {opacity: 0, y: 24, duration: 1, delay: i * .15 + .2, stagger: .08, ease: 'power3.out', scrollTrigger: {trigger: s, start: 'top 85%'}}); });
+  gsap.to('#tlLine', {scaleY: 1, ease: 'none', scrollTrigger: {trigger: '.tl', start: 'top 70%', end: 'bottom 60%', scrub: true}});
+  gsap.from('#ctTxt .c', {yPercent: 105, duration: 1.2, stagger: .04, ease: 'expo.out', scrollTrigger: {trigger: '#ctBig', start: 'top 85%'}});
+  addEventListener('load', () => ScrollTrigger.refresh());
+  document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>
